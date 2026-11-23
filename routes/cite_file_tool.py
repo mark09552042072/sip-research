@@ -12,11 +12,14 @@ import requests
 from flask import render_template, request, jsonify, session
 
 import citefile
+import docsum
+import re
 from core import login_required
 from routes.tools_common import tools_bp
 
 _WINDOW, _LIMIT = 600, 30                       # at most 30 files / pasted texts per person per 10 minutes
 _hits = {}
+_DOI_ONLY = re.compile(r"^(?:doi\s*:?\s*|https?://(?:dx\.)?doi\.org/)?10\.\d{4,9}/\S+$", re.I)
 
 
 def _too_many():
@@ -85,15 +88,24 @@ def cite_file_read():
                 data = None
             name = up.filename[:120]
         else:
-            text = (request.form.get("text") or (request.get_json(silent=True) or {}).get("text") or "")[:citefile.MAX_CHARS]
+            text = (request.form.get("text") or (request.get_json(silent=True) or {}).get("text") or "")[:citefile.MAX_FULL_CHARS]
             if not text.strip():
                 return _no_store(jsonify({"error": "Choose a file or paste some text first."}), 400)
+            if _DOI_ONLY.match(text.strip()):
+                return _no_store(jsonify({"error": "Paste text from the document, or upload the file. A DOI alone is not enough."}), 400)
+            meta = {"full": text}
+            text = text[:citefile.MAX_CHARS]
         if not text.strip():
             return _no_store(jsonify({"error": "No text could be read from this file. It may be a scan (a picture of pages). Type the details in instead."}), 422)
         fields, how, notes, sources = citefile.analyse(text, meta, _get, name)
+        summary = None
+        try:
+            summary = docsum.summarise(meta.get("full") or text, meta.get("pages_text"))
+        except Exception:
+            traceback.print_exc()
         if kind == "doc":
             notes.insert(0, "Old .doc files give less reliable details. A DOCX or PDF works better.")
-        return _no_store(jsonify({"fields": fields, "found_by": how, "notes": notes, "kind": kind, "sources": sources}))
+        return _no_store(jsonify({"fields": fields, "found_by": how, "notes": notes, "kind": kind, "sources": sources, "summary": summary}))
     except Exception:
         traceback.print_exc()
         return _no_store(jsonify({"error": "Reading the file failed. Please try again."}), 500)

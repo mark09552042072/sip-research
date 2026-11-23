@@ -12,7 +12,9 @@ from datetime import datetime
 
 MAX_BYTES = 12 * 1024 * 1024
 MAX_PAGES = 3
-MAX_CHARS = 20000
+MAX_CHARS = 20000                # the part used to work out the citation (first pages)
+MAX_FULL_PAGES = 60              # pages read for the summary
+MAX_FULL_CHARS = 300000
 
 DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s\"<>\]\[{}|\\^`]+)", re.I)
 _BAD_TITLE = re.compile(r"(^microsoft word|^untitled|\.docx?$|\.pdf$|^document\d*$|^slide|^abstract$|^title$)", re.I)
@@ -35,6 +37,8 @@ def kind_of(data, filename=""):
         return ""
     if head.startswith(b"\xd0\xcf\x11\xe0"):
         return "doc"
+    if filename.lower().endswith(".txt") and b"\x00" not in data[:4000]:
+        return "txt"
     return ""
 
 
@@ -63,13 +67,19 @@ def read_pdf(data):
         meta["year"] = mm.group(0) if mm else ""
     except Exception:
         pass
-    text = []
-    for page in list(r.pages)[:MAX_PAGES]:
+    pages, total = [], 0
+    for page in list(r.pages)[:MAX_FULL_PAGES]:
         try:
-            text.append(page.extract_text() or "")
+            pt = page.extract_text() or ""
         except Exception:
-            pass
-    return "\n".join(text)[:MAX_CHARS], meta
+            pt = ""
+        pages.append(pt); total += len(pt)
+        if total > MAX_FULL_CHARS:
+            break
+    meta["pages_text"] = pages
+    meta["page_count"] = len(r.pages)
+    meta["full"] = "\n".join(pages)[:MAX_FULL_CHARS]
+    return "\n".join(pages[:MAX_PAGES])[:MAX_CHARS], meta
 
 
 def _xml_text(s):
@@ -97,7 +107,9 @@ def read_docx(data):
             meta["year"] = (re.search(r"(19|20)\d{2}", c.group(1)).group(0) if c and re.search(r"(19|20)\d{2}", c.group(1)) else "")
         except Exception:
             pass
-    return re.sub(r"\n{3,}", "\n\n", _xml_text(body))[:MAX_CHARS], meta
+    full = re.sub(r"\n{3,}", "\n\n", _xml_text(body))
+    meta["full"] = full[:MAX_FULL_CHARS]
+    return full[:MAX_CHARS], meta
 
 
 def read_doc(data):
@@ -108,14 +120,25 @@ def read_doc(data):
     for m in re.finditer(rb"[\x20-\x7e]{40,}", data[:3_000_000]):
         runs.append(m.group(0).decode("latin-1", "ignore"))
     text = "\n".join(dict.fromkeys(r.strip() for r in runs if r.strip()))
-    return text[:MAX_CHARS], {}
+    return text[:MAX_CHARS], {"full": text[:MAX_FULL_CHARS]}
+
+
+def read_txt(data):
+    for enc in ("utf-8-sig", "utf-16", "cp1252"):
+        try:
+            text = data.decode(enc)
+            break
+        except Exception:
+            text = ""
+    text = re.sub(r"\r\n?", "\n", text)
+    return text[:MAX_CHARS], {"full": text[:MAX_FULL_CHARS]}
 
 
 def read_any(data, filename=""):
     k = kind_of(data, filename)
     if not k:
-        raise ValueError("This does not look like a PDF, DOCX or DOC file.")
-    text, meta = {"pdf": read_pdf, "docx": read_docx, "doc": read_doc}[k](data)
+        raise ValueError("This does not look like a PDF, DOCX, DOC or TXT file.")
+    text, meta = {"pdf": read_pdf, "docx": read_docx, "doc": read_doc, "txt": read_txt}[k](data)
     return k, text, meta
 
 

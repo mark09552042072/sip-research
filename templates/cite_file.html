@@ -229,6 +229,13 @@ textarea:focus,.fld input:focus,.fld select:focus{border-color:var(--accent)}
 .cc ul{margin:8px 0 0;padding-left:18px;font-size:.76rem;color:var(--muted)}
 .tl{font-size:.82rem;margin:12px 0 0;color:var(--muted)}
 .tl b{color:var(--text)}
+.sm-h{font-size:.78rem;font-weight:800;margin:12px 0 4px;color:var(--text)}
+.sm-p{font-size:.88rem;line-height:1.55;margin:0}
+.sm-q{margin:6px 0;padding-left:10px;border-left:3px solid var(--accent-soft);font-size:.88rem;line-height:1.5}
+.sm-q small{color:var(--muted);margin-left:6px;font-size:.72rem;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{background:var(--accent-soft);color:var(--accent);font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.sm-meta{font-size:.76rem;color:var(--muted);margin-top:10px}
 .saved-ok{color:var(--green);font-weight:700;font-size:.9rem}
 @media(max-width:520px){.grid2{grid-template-columns:1fr}}
 </style>
@@ -257,12 +264,12 @@ textarea:focus,.fld input:focus,.fld select:focus{border-color:var(--accent)}
 <div class="pagehead"><a href="/" class="back" aria-label="Back to home">←</a><h1>Cite My File</h1></div>
 <p class="subtitle"></p>
 
-<p class="info" style="margin:6px 2px 0">Upload a PDF or Word file, or paste text, and get its citation in APA, MLA, Chicago and Harvard.</p>
+<p class="info" style="margin:6px 2px 0">Upload a PDF, Word or text file, or paste text. You get its citation in APA, MLA, Chicago and Harvard, and a summary made of sentences taken from the file.</p>
 <div class="panel">
-  <label class="drop" id="drop" for="file"><span class="ic" aria-hidden="true">📄</span><b id="dropTitle">Choose a file</b><span id="dropSub">PDF, DOCX or DOC · up to 12 MB · or drop it here</span></label>
-  <input type="file" id="file" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" hidden/>
-  <div class="or">or paste the first page, a DOI, or the title</div>
-  <textarea id="paste" placeholder="Paste text from the paper here. A DOI (like 10.1234/abcd) gives the best result."></textarea>
+  <label class="drop" id="drop" for="file"><span class="ic" aria-hidden="true">📄</span><b id="dropTitle">Choose a file</b><span id="dropSub">PDF, DOCX, DOC or TXT · up to 12 MB · or drop it here</span></label>
+  <input type="file" id="file" accept=".pdf,.docx,.doc,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,text/plain" hidden/>
+  <div class="or">or paste text from the document</div>
+  <textarea id="paste" placeholder="Paste text from the document here. The first page works best for the citation. The whole text gives a better summary."></textarea>
   <div class="btns"><button class="btn primary" id="readBtn" type="button">Read it</button><button class="btn" id="clearBtn" type="button">Clear</button></div>
   <div class="priv"><span aria-hidden="true">🔒</span><span>Your file is read in memory and then discarded. It is not stored on Sturch. Only if you press Save are the citation details (not the file) added to your saved papers.</span></div>
 </div>
@@ -297,6 +304,11 @@ textarea:focus,.fld input:focus,.fld select:focus{border-color:var(--accent)}
 <div id="out" class="hidden">
   <div class="tl" id="typeLine"></div>
   <div id="cards"></div>
+  <div id="sumBox" class="cc hidden" style="margin-top:14px">
+    <h3>Summary of the document <small>sentences copied from your file, not written by AI</small></h3>
+    <div id="sumBody"></div>
+    <div class="btns"><button class="btn xs" id="sumCopy" type="button">📋 Copy summary</button></div>
+  </div>
   <div class="btns" style="margin-top:14px"><button class="btn" id="saveBtn" type="button">💾 Save to my papers</button><span id="saveMsg" class="saved-ok"></span></div>
   <p class="info" style="margin-top:8px">Saving adds only the citation details to Saved papers, not the file.</p>
 </div>
@@ -349,7 +361,7 @@ function paintFile(){
   const f = fileEl.files && fileEl.files[0];
   dropEl.classList.toggle('has', !!f);
   $('dropTitle').textContent = f ? f.name : 'Choose a file';
-  $('dropSub').textContent = f ? ((f.size / 1048576).toFixed(1) + ' MB · tap to choose a different file') : 'PDF, DOCX or DOC · up to 12 MB · or drop it here';
+  $('dropSub').textContent = f ? ((f.size / 1048576).toFixed(1) + ' MB · tap to choose a different file') : 'PDF, DOCX, DOC or TXT · up to 12 MB · or drop it here';
 }
 fileEl.addEventListener('change', paintFile);
 ['dragenter', 'dragover'].forEach(ev => dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.add('over'); }));
@@ -393,7 +405,7 @@ async function readIt(){
       : '<span class="found guess">Guessed from the file. Please check.</span>';
     $('rnotes').innerHTML = (d.notes || []).map(n => '<li>' + esc(n) + '</li>').join('');
     $('detail').classList.remove('hidden');
-    await make();
+    await make(); renderSummary(d.summary);
     $('detail').scrollIntoView({behavior: 'smooth', block: 'start'});
   } catch(e) { showErr('Connection problem. Check your internet and try again.'); }
   finally { busy = false; $('readBtn').disabled = false; $('spin').classList.add('hidden'); }
@@ -451,11 +463,35 @@ async function saveIt(){
   } catch(e) { showErr('Connection problem. Check your internet and try again.'); $('saveBtn').disabled = false; }
 }
 
+let lastSummary = null;
+function renderSummary(s){
+  lastSummary = s || null;
+  const box = $('sumBox'), body = $('sumBody');
+  if (!s) { body.innerHTML = '<p class="sm-p" style="color:var(--muted)">There was not enough text to summarise. A summary needs about 120 words.</p>'; $('sumCopy').classList.add('hidden'); box.classList.remove('hidden'); return; }
+  $('sumCopy').classList.remove('hidden');
+  let h = '';
+  if (s.abstract) h += s.abstract.length > 700
+    ? '<details style="margin-top:12px"><summary class="sm-h" style="cursor:pointer;display:inline-block;margin:0">Abstract (from the file) · tap to read</summary><p class="sm-p" style="margin-top:6px">' + esc(s.abstract) + '</p></details>'
+    : '<div class="sm-h">Abstract (from the file)</div><p class="sm-p">' + esc(s.abstract) + '</p>';
+  if ((s.key_sentences || []).length) h += '<div class="sm-h">Key sentences</div>' + s.key_sentences.map(k => '<div class="sm-q">' + esc(k.text) + (k.page ? '<small>p. ' + k.page + '</small>' : '') + '</div>').join('');
+  if (s.conclusion) h += '<div class="sm-h">Conclusion (from the file)</div><p class="sm-p">' + esc(s.conclusion) + '</p>';
+  if ((s.keywords || []).length) h += '<div class="sm-h">' + (s.keywords_from_file ? 'Keywords (from the file)' : 'Main words in the document') + '</div><div class="chips">' + s.keywords.map(k => '<span>' + esc(k) + '</span>').join('') + '</div>';
+  if ((s.sections || []).length) h += '<div class="sm-h">Sections found</div><p class="sm-p">' + s.sections.map(esc).join(' · ') + '</p>';
+  const st = s.stats || {};
+  h += '<div class="sm-meta">' + (st.words || 0).toLocaleString() + ' words' + (st.pages ? ' · ' + st.pages + ' pages' : '') + ' · about ' + (st.minutes || 1) + ' min to read</div>';
+  body.innerHTML = h; box.classList.remove('hidden');
+}
+$('sumCopy').addEventListener('click', () => {
+  const s = lastSummary; if (!s) return;
+  const t = [s.abstract && 'Abstract: ' + s.abstract, (s.key_sentences || []).length && 'Key sentences:\n' + s.key_sentences.map(k => '- ' + k.text + (k.page ? ' (p. ' + k.page + ')' : '')).join('\n'),
+    s.conclusion && 'Conclusion: ' + s.conclusion, (s.keywords || []).length && 'Keywords: ' + s.keywords.join(', ')].filter(Boolean).join('\n\n');
+  navigator.clipboard.writeText(t).then(() => toast('📋 Summary copied'), () => toast('⚠️ Could not copy'));
+});
 function clearAll(){
   try { fileEl.value = ''; } catch(e) {}
   paintFile(); $('paste').value = ''; showErr('');
   ['detail', 'out'].forEach(i => $(i).classList.add('hidden'));
-  lastCites = lastFields = null;
+  lastCites = lastFields = null; lastSummary = null; $('sumBox').classList.add('hidden');
 }
 $('readBtn').addEventListener('click', readIt);
 $('clearBtn').addEventListener('click', clearAll);
