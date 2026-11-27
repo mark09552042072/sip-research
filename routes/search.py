@@ -16,6 +16,10 @@ from core import _safe_terms, hide_restricted_abstracts
 from bs4 import BeautifulSoup as BS
 import citeauthors
 import refstyle
+try:
+    import searchplus                # Strong/Partial/Weak labels, duplicate merging, filters (rules only, no AI writing)
+except Exception:
+    searchplus = None
 
 search_bp = Blueprint("search", __name__)
 
@@ -45,7 +49,8 @@ def _log_search(user, query, count, f, tags_raw):
            "searched_at": datetime.now().isoformat(),
            "filters": {"tags": tags, "sources": [] if every_source else f["sources"],
                        "year_from": f["year_from"], "year_to": f["year_to"],
-                       "oa": f["oa_only"], "sort": f["sort"], "field": f["field"]}}
+                       "oa": f["oa_only"], "sort": f["sort"], "field": f["field"],
+                       "kind": f.get("kind") or "", "ph": bool(f.get("ph"))}}
     ok, _, _ = sb_try("POST", "search_logs", data=row)
     if not ok:
         row.pop("filters")
@@ -144,6 +149,12 @@ def _rank(results, query, f, resort=True):
 
 def _run_search_local(query, page, user, log=True, post=None):
     f = read_filters(request.args.get)
+    if searchplus and not f.get("smart") and SMART_ON and f.get("field") != "fulltext":
+        try:                                   # a question or a long sentence is best found by meaning
+            if searchplus.looks_like_question(query):
+                f["smart"] = True; f["smart_auto"] = True
+        except Exception:
+            pass
     sq = search_query(query)          # words that must match: little words (the, of, vs) and generic words (effect, study) are not required
     raw, total = search_sources(sq, page, f)
     results = _rank(apply_filters_and_sort(merge_dedupe(raw), f, sq), query, f)
@@ -171,6 +182,11 @@ def _run_search_local(query, page, user, log=True, post=None):
         results = _ai_rerank(results, query, f)
     if post:                              # operators ("phrase", -word, author:) are checked before abstracts are hidden
         results = post(results)
+    if searchplus:                        # labels read the abstract, so they are made BEFORE restricted abstracts are hidden
+        try:
+            searchplus.annotate(results, query)
+        except Exception:
+            pass
     hide_restricted_abstracts(results)
     refstyle.tag_results(results)
     suggestion = ""
@@ -186,7 +202,7 @@ def _run_search_local(query, page, user, log=True, post=None):
             "highlight": _highlight_words(query, results),
             "did_you_mean": suggestion,
             "smart_hits": sum(1 for p in results if p.get("smart")),
-            "smart_state": f.get("smart_state", ""),
+            "smart_state": f.get("smart_state", ""), "smart_auto": bool(f.get("smart_auto")),
             "sources_used": [SOURCE_LABELS[s] for s in f["sources"]],
             "ref_disclaimer": "References auto-generated — verify before academic use"}
 

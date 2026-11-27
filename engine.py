@@ -39,9 +39,20 @@ def read_filters(get):
         "field":     field if field in ("title", "abstract", "both", "fulltext") else "both",
         "recent_pref": str(get("recent")).lower() in ("1", "true"),
         "smart":     str(get("smart")).lower() in ("1", "true"),
+        "kind":      get("kind") if get("kind") in ("review", "journal") else "",   # reviews only / published journal articles only
+        "ph":        str(get("ph")).lower() in ("1", "true"),                       # Philippines-related only
     }
 
 def merge_dedupe(papers):
+    """One entry per paper, even when the sources spell the title differently or one is a preprint of the other
+    (see searchplus.merge_duplicates). If that ever fails, the simple merge below is used."""
+    try:
+        from searchplus import merge_duplicates
+        return merge_duplicates(papers)
+    except Exception:
+        return _merge_dedupe_simple(papers)
+
+def _merge_dedupe_simple(papers):
     """One entry per paper. Same DOI/title in several sources -> keep the most-cited copy."""
     best = {}
     for p in papers:
@@ -185,6 +196,16 @@ def rank_score(p, terms, f, weights=None, optional=()):
         s += recency_bonus(p.get("year"))
     return s
 
+def _type_ok(p, f):
+    """'Reviews only', 'published journal articles only' and 'Philippines-related' (rules are in searchplus.py)."""
+    if not (f.get("kind") or f.get("ph")):
+        return True
+    try:
+        from searchplus import type_ok
+        return type_ok(p, f)
+    except Exception:
+        return True
+
 def apply_filters_and_sort(papers, f, query=""):
     """Safety net: sources that ignore year/OA/field options are filtered here."""
     terms = _safe_terms(query)
@@ -196,6 +217,7 @@ def apply_filters_and_sort(papers, f, query=""):
         if f["year_from"] and (y is None or y < f["year_from"]): continue
         if f["year_to"]   and (y is None or y > f["year_to"]):   continue
         if f["oa_only"] and not p.get("is_oa"):                  continue
+        if not _type_ok(p, f):                                   continue
         out.append(p)
     if terms:                                   # every result gets a score the page can sort by
         for p in out:
@@ -219,12 +241,18 @@ def search_sources(query, page, f, per_source=RESULTS_PER_SOURCE, loose=False):
     raw, total = [], 0
     with ThreadPoolExecutor(max_workers=5) as ex:
         jobs = {ex.submit(fns[s], query, page, per_source, **kw): s for s in f["sources"] if s in fns}
+        xf = ",".join(x for x in ("authorships.countries:PH" if f.get("ph") else "",
+                                  "type:review" if f.get("kind") == "review" else "",
+                                  "type:article" if f.get("kind") == "journal" else "") if x)
+        if xf and "openalex" in f["sources"]:          # a second OpenAlex search made only of what the filters ask for,
+            jobs[ex.submit(search_openalex, query, page, per_source, extra_filter=xf, **kw)] = "openalex_x"   # so the pool is not empty
         for fut in as_completed(jobs):
             try:
                 res = fut.result()
-                if jobs[fut] == "openalex":
+                if jobs[fut] in ("openalex", "openalex_x"):
                     papers, count = res
-                    total += count
+                    if (jobs[fut] == "openalex_x") == bool(xf):
+                        total += count
                     raw.extend(papers)
                 else:
                     raw.extend(res)

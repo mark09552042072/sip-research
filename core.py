@@ -459,6 +459,7 @@ def format_paper(paper):
         "doi": doi, "concepts": concepts, "openalex_id": paper.get("id", ""),
         "volume": volume, "issue": issue, "pages": pages,
         "type": paper.get("type") or "", "publisher": source.get("host_organization_name") or "",
+        "countries": sorted({c for a in (paper.get("authorships") or []) for c in (a.get("countries") or []) if c}),
         "apa_reference": _build_apa(authors, year, title, journal, volume, issue, pages, doi),
         "apa_missing": missing, "data_source": "OpenAlex (openalex.org)",
         "ref_warning": "Auto-generated — verify before academic use",
@@ -558,7 +559,7 @@ def _year_bounds(year_from, year_to):
 
 # ─── OPENALEX ────────────────────────────────────────────────────────
 def search_openalex(query, page=1, per_page=RESULTS_PER_SOURCE,
-                    year_from=None, year_to=None, oa_only=False, sort="cited", field="both", loose=False):
+                    year_from=None, year_to=None, oa_only=False, sort="cited", field="both", loose=False, extra_filter=""):
     """Returns (papers, total). Matches title+abstract only, so papers that merely
     mention the topic somewhere in their full text don't flood the citation sort."""
     terms  = _safe_terms(query)
@@ -569,6 +570,7 @@ def search_openalex(query, page=1, per_page=RESULTS_PER_SOURCE,
     if year_from: base.append(f"from_publication_date:{year_from}-01-01")
     if year_to:   base.append(f"to_publication_date:{year_to}-12-31")
     if oa_only:   base.append("is_oa:true")
+    if extra_filter: base.append(extra_filter)
     sort_by  = "publication_date:desc" if sort == "recent" else "cited_by_count:desc"
     attempts = [
         {"filter": ",".join(base + [f"{fkey}:{strict}"])},
