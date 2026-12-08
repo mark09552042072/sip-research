@@ -650,7 +650,7 @@ mark.hl{background:rgba(255,213,79,.38);color:inherit;border-radius:3px;padding:
     <label class="s-chk"><input type="checkbox" id="sFull" onchange="simpleChanged()"/> <span>Search inside papers (slower)</span></label>
     <label class="s-chk"><input type="checkbox" id="sSmart" onchange="simpleChanged()"/> <span>Smart search (finds papers by meaning)</span></label>
     <label>Type <select id="sKind" onchange="setKind(this.value)"><option value="">All papers</option><option value="journal">Journal articles only (no preprints)</option><option value="review">Review articles only</option></select></label>
-    <label class="s-chk"><input type="checkbox" id="sPH" onchange="simpleChanged()"/> <span>Philippines research</span></label>
+    <label>Country <select id="sCountry" onchange="setCountry(this.value)"><option value="">Any country</option><option value="AR">Argentina</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="BD">Bangladesh</option><option value="BE">Belgium</option><option value="BR">Brazil</option><option value="BN">Brunei</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CA">Canada</option><option value="CL">Chile</option><option value="CN">China</option><option value="CO">Colombia</option><option value="CR">Costa Rica</option><option value="HR">Croatia</option><option value="CU">Cuba</option><option value="CZ">Czech Republic</option><option value="DK">Denmark</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="ET">Ethiopia</option><option value="FI">Finland</option><option value="FR">France</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GR">Greece</option><option value="GT">Guatemala</option><option value="HK">Hong Kong</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="IN">India</option><option value="ID">Indonesia</option><option value="IR">Iran</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KW">Kuwait</option><option value="LA">Laos</option><option value="LB">Lebanon</option><option value="MY">Malaysia</option><option value="MX">Mexico</option><option value="MA">Morocco</option><option value="MM">Myanmar</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="NG">Nigeria</option><option value="NO">Norway</option><option value="PK">Pakistan</option><option value="PS">Palestine</option><option value="PA">Panama</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="QA">Qatar</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SG">Singapore</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="ZA">South Africa</option><option value="KR">South Korea</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="TW">Taiwan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TR">Turkey</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option></select></label>
   </div>
   <div class="simple-more simple-only">Need more control? <a href="#" onclick="document.getElementById('modeSwitch').click();return false">Switch to Advanced mode</a></div>
 
@@ -713,9 +713,9 @@ mark.hl{background:rgba(255,213,79,.38);color:inherit;border-radius:3px;padding:
         <div class="fx-oa" id="smartToggle" onclick="toggleSmart()" role="switch" aria-checked="false" tabindex="0" title="Smart search">
           <span>✨ Smart search<small>Also finds papers by meaning, not only by words</small></span><span class="sw"></span>
         </div>
-        <div class="fx-oa" id="phToggle" onclick="togglePH()" role="switch" aria-checked="false" tabindex="0" title="Philippines-related research">
-          <span>🇵🇭 Philippines research<small>Authors at Philippine institutions, or the Philippines in the title or abstract</small></span><span class="sw"></span>
-        </div>
+        <div class="fx-grid" style="margin-bottom:8px"><div class="fx-field wide"><label for="countryBy">Country</label>
+          <select id="countryBy" class="filter-input" onchange="setCountry(this.value)"><option value="">Any country</option><option value="AR">Argentina</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="BD">Bangladesh</option><option value="BE">Belgium</option><option value="BR">Brazil</option><option value="BN">Brunei</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CA">Canada</option><option value="CL">Chile</option><option value="CN">China</option><option value="CO">Colombia</option><option value="CR">Costa Rica</option><option value="HR">Croatia</option><option value="CU">Cuba</option><option value="CZ">Czech Republic</option><option value="DK">Denmark</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="ET">Ethiopia</option><option value="FI">Finland</option><option value="FR">France</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GR">Greece</option><option value="GT">Guatemala</option><option value="HK">Hong Kong</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="IN">India</option><option value="ID">Indonesia</option><option value="IR">Iran</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KW">Kuwait</option><option value="LA">Laos</option><option value="LB">Lebanon</option><option value="MY">Malaysia</option><option value="MX">Mexico</option><option value="MA">Morocco</option><option value="MM">Myanmar</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="NG">Nigeria</option><option value="NO">Norway</option><option value="PK">Pakistan</option><option value="PS">Palestine</option><option value="PA">Panama</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="QA">Qatar</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SG">Singapore</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="ZA">South Africa</option><option value="KR">South Korea</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="TW">Taiwan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TR">Turkey</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option></select>
+          <small style="color:var(--muted)">Authors at an institution in that country, or the country named in the title or abstract</small></div></div>
         <div class="fx-foot">
           <button type="button" class="fx-reset" onclick="resetFilters()">↺ Reset filters</button>
           <button type="button" class="sbtn-wide" onclick="runAdv()">Search</button>
@@ -846,7 +846,7 @@ let citeCopiedCount = 0;
 let oaOnly         = true;    // Open access only starts ON (turn it off in the filters)
 let preferRecent   = false;
 let smartOn        = false;
-let phOnly = false, kindSel = '', lastSmartAuto = false;
+let countrySel = '', kindSel = '', lastSmartAuto = false, lastSrcNotes = [];
 let lastSmart = '', lastSmartHits = 0;
 let hlTerms        = [];
 let lastSuggest    = '';
@@ -876,7 +876,7 @@ function filterQS() {
   if (oaOnly) qs += '&oa=1';
   if (preferRecent) qs += '&recent=1';
   if (smartOn) qs += '&smart=1';
-  if (phOnly) qs += '&ph=1';
+  if (countrySel) qs += '&country=' + countrySel;
   if (kindSel) qs += '&kind=' + kindSel;
   if (sort) qs += `&sort=${sort}`;
   if (field && field !== 'both') qs += `&field=${field}`;
@@ -951,7 +951,7 @@ function syncSimpleFromFilters() {
   document.getElementById('sOA').checked = oaOnly;
   document.getElementById('sRecent').checked = preferRecent;
   document.getElementById('sSmart').checked = smartOn;
-  document.getElementById('sPH').checked = phOnly;
+  document.getElementById('sCountry').value = countrySel;
   document.getElementById('sKind').value = kindSel;
   document.getElementById('sFull').checked = document.getElementById('fieldBy').value === 'fulltext';
 }
@@ -962,7 +962,7 @@ function simpleChanged() {                         // the three simple filters w
   oaOnly = document.getElementById('sOA').checked;
   preferRecent = document.getElementById('sRecent').checked;
   smartOn = document.getElementById('sSmart').checked;
-  phOnly = document.getElementById('sPH').checked;
+  // (the country is set by its own menu)
   const fb = document.getElementById('fieldBy');
   if (document.getElementById('sFull').checked) fb.value = 'fulltext'; else if (fb.value === 'fulltext') fb.value = 'both';
   if (preferRecent && document.getElementById('sortBy').value === 'cited') { document.getElementById('sortBy').value = 'match'; document.getElementById('sSort').value = 'match'; }
@@ -1048,7 +1048,7 @@ function dismissTutorial() {
 
 // ── OA Toggle ─────────────────────────────────
 function paintToggles() {                          // keep every switch / checkbox showing the same state
-  [['oaToggle', oaOnly], ['recentToggle', preferRecent], ['smartToggle', smartOn], ['phToggle', phOnly]].forEach(([id, on]) => {
+  [['oaToggle', oaOnly], ['recentToggle', preferRecent], ['smartToggle', smartOn]].forEach(([id, on]) => {
     const el = document.getElementById(id);
     if (el) { el.classList.toggle('active', on); el.setAttribute('aria-checked', String(on)); }
   });
@@ -1056,7 +1056,7 @@ function paintToggles() {                          // keep every switch / checkb
   if (a) a.checked = oaOnly;
   if (b) b.checked = preferRecent;
   const sm = document.getElementById('sSmart'); if (sm) sm.checked = smartOn;
-  const sp = document.getElementById('sPH'); if (sp) sp.checked = phOnly;
+  ['countryBy', 'sCountry'].forEach(id => { const el = document.getElementById(id); if (el) el.value = countrySel; });
   ['kindBy', 'sKind'].forEach(id => { const el = document.getElementById(id); if (el) el.value = kindSel; });
 }
 function toggleOA() {
@@ -1080,10 +1080,9 @@ function toggleSmart() {
   toast(smartOn ? '✨ Smart search ON' : 'Smart search OFF');
   if (currentQuery) doSearch(); else applyView();
 }
-function togglePH() {
-  phOnly = !phOnly;
+function setCountry(v) {
+  countrySel = /^[A-Z]{2}$/.test(v || '') ? v : '';
   paintToggles(); fxSummary();
-  toast(phOnly ? '🇵🇭 Philippines research only' : 'Philippines filter OFF');
   if (currentQuery) doSearch(); else applyView();
 }
 function setKind(v) {
@@ -1091,7 +1090,7 @@ function setKind(v) {
   paintToggles(); fxSummary();
   if (currentQuery) doSearch(); else applyView();
 }
-document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('phToggle'); if (s) s.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePH(); } }); });
+// the country uses a normal menu, so it needs no key handler
 document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('smartToggle'); if (s) s.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleSmart(); } }); });
 document.addEventListener('DOMContentLoaded', () => { const r = document.getElementById('recentToggle'); if (r) r.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleRecent(); } }); });
 
@@ -1114,6 +1113,7 @@ function showDym() {
   let h = '';
   if (lastOps.length) h += '<div class="dym-row">Using: ' + lastOps.map(esc).join(' · ') + '</div>';
   if (lastNote) h += '<div class="dym-row">' + esc(lastNote) + '</div>';
+  (lastSrcNotes || []).forEach(n => { h += '<div class="dym-row">⚠️ ' + esc(n) + '</div>'; });
   if (smartOn) {
     const sm = {unavailable: 'Smart search is not available right now, so these are normal results.', limit: 'Smart search reached its free limit for today, so these are normal results.', error: 'Smart search could not be reached, so these are normal results.', fulltext: 'Smart search does not work together with Search inside papers.', none: 'Smart search found nothing extra for this search.'};
     const msg = sm[lastSmart] || (lastSmart === 'ok' ? (lastSmartHits ? 'Smart search helped rank ' + lastSmartHits + ' papers (marked Also matched: similar meaning, when found by meaning only).' : 'Smart search found the same papers as the normal search.') : '');
@@ -1145,7 +1145,7 @@ function fxSummary() {
   if (document.getElementById('sortBy').value === 'recent') parts.push('Most recent');
   if (preferRecent) parts.push('Prefer newer');
   if (smartOn) parts.push('Smart search');
-  if (phOnly) parts.push('Philippines');
+  if (countrySel) { const co = document.getElementById('countryBy'); parts.push(co && co.selectedOptions[0] ? co.selectedOptions[0].textContent : countrySel); }
   if (kindSel === 'review') parts.push('Reviews only'); else if (kindSel === 'journal') parts.push('Journal articles');
   const f = document.getElementById('fieldBy').value;
   if (f === 'title') parts.push('Title only'); else if (f === 'abstract') parts.push('Abstract only');
@@ -1159,7 +1159,7 @@ function resetFilters() {
   document.getElementById('sortBy').value = 'match';
   document.getElementById('fieldBy').value = 'both';
   document.querySelectorAll('.src-chip').forEach(c => c.classList.add('active'));
-  oaOnly = true; preferRecent = false; smartOn = false; phOnly = false; kindSel = '';               // the defaults
+  oaOnly = true; preferRecent = false; smartOn = false; countrySel = ''; kindSel = '';               // the defaults
   paintToggles();
   fxSummary();
   toast('Filters reset');
@@ -1205,7 +1205,7 @@ function restoreLastSearch() {
     totalResults   = data.total || 0;
     currentQuery   = query;
     lastYf = yf; lastYt = yt; lastSources = data.sources_used || [];
-    hlTerms = data.highlight || []; lastSuggest = data.did_you_mean || ''; lastOps = data.operators || []; lastNote = data.operators_note || ''; if ((data.page || 1) === 1) { lastSmart = data.smart_state || ''; lastSmartHits = data.smart_hits || 0; lastSmartAuto = !!data.smart_auto; }
+    hlTerms = data.highlight || []; lastSuggest = data.did_you_mean || ''; lastOps = data.operators || []; lastNote = data.operators_note || ''; if ((data.page || 1) === 1) { lastSmart = data.smart_state || ''; lastSmartHits = data.smart_hits || 0; lastSmartAuto = !!data.smart_auto; } lastSrcNotes = data.source_notes || [];
     renderResults(data);
     showDym();
     toast('📋 Results restored');
@@ -1222,7 +1222,7 @@ function applyRerunFromURL() {
   document.getElementById('yearFrom').value = p.get('yf') || '';
   document.getElementById('yearTo').value   = p.get('yt') || '';
   oaOnly = p.get('oa') === '1';
-  phOnly = p.get('ph') === '1';
+  countrySel = /^[A-Z]{2}$/.test(p.get('country') || '') ? p.get('country') : (p.get('ph') === '1' ? 'PH' : '');
   kindSel = ['review', 'journal'].includes(p.get('kind')) ? p.get('kind') : '';
   paintToggles();
   if (['match','cited','recent'].includes(p.get('sort')))        document.getElementById('sortBy').value  = p.get('sort');
@@ -1297,20 +1297,20 @@ async function doSearch(page = 1) {
     let url = `/api/search?q=${encodeURIComponent(query)}&page=${page}` + filterQS();
 
     const resp = await fetch(url);
-    const data = await resp.json();
+    const data = await resp.json().catch(() => ({}));
 
-    if (!resp.ok) { showError(data.error || 'Search failed'); return; }
+    if (!resp.ok) { showError(data.error || (resp.status === 429 ? 'Too many searches too fast. Wait a minute and try again.' : resp.status >= 500 ? 'Sturch had a problem on its side (error ' + resp.status + '). Try again in a moment.' : 'Search failed (error ' + resp.status + ').')); return; }
 
     rawResults     = data.results || [];
     totalResults   = data.total   || 0;
     lastYf = yf; lastYt = yt; lastSources = data.sources_used || [];
     displayedCount = 0;
     currentResults = rawResults.slice();
-    hlTerms = data.highlight || []; lastSuggest = data.did_you_mean || ''; lastOps = data.operators || []; lastNote = data.operators_note || ''; if ((data.page || 1) === 1) { lastSmart = data.smart_state || ''; lastSmartHits = data.smart_hits || 0; lastSmartAuto = !!data.smart_auto; }
+    hlTerms = data.highlight || []; lastSuggest = data.did_you_mean || ''; lastOps = data.operators || []; lastNote = data.operators_note || ''; if ((data.page || 1) === 1) { lastSmart = data.smart_state || ''; lastSmartHits = data.smart_hits || 0; lastSmartAuto = !!data.smart_auto; } lastSrcNotes = data.source_notes || [];
     showDym();
 
     if (!currentResults.length) {
-      document.getElementById('results').innerHTML = `<div class="state"><div class="big">🔍</div><h3>No results found</h3><p style="margin-top:6px;font-size:.83rem">Try different keywords or remove the OA filter</p></div>`;
+      document.getElementById('results').innerHTML = `<div class="state"><div class="big">🔍</div><h3>No results found</h3><p style="margin-top:6px;font-size:.83rem">${lastSrcNotes.length ? 'Some sources had trouble (see the note above). Wait a moment and search again.' : 'Try different keywords or remove the OA filter'}</p></div>`;
       ['statsBar','toolbar','loadMoreBar','sortNote'].forEach(id => document.getElementById(id).classList.add('hidden'));
       return;
     }
@@ -1323,7 +1323,7 @@ async function doSearch(page = 1) {
 
     applyView();
     loadUserInfo();
-  } catch(e) { showError('Connection error. Check your internet and try again.'); }
+  } catch(e) { console.error(e); showError(navigator.onLine === false ? 'You are offline. Check your internet and try again.' : (e && e.name === 'TypeError' && /fetch|network|load failed/i.test(e.message || '')) ? 'Could not reach Sturch. Check your internet and try again.' : 'Something went wrong while showing the results. Please try again.'); }
   finally {
     // Re-enable search button
     if (searchBtn) { searchBtn.disabled = false; searchBtn.classList.remove('busy'); }
@@ -1865,7 +1865,7 @@ function histHref(r) {
   if (f.year_from) u += '&yf=' + encodeURIComponent(f.year_from);
   if (f.year_to) u += '&yt=' + encodeURIComponent(f.year_to);
   if (f.oa) u += '&oa=1';
-  if (f.ph) u += '&ph=1';
+  if (/^[A-Z]{2}$/.test(f.country || '')) u += '&country=' + f.country; else if (f.ph) u += '&country=PH';
   if (['review', 'journal'].includes(f.kind)) u += '&kind=' + f.kind;
   if (['match', 'cited', 'recent'].includes(f.sort)) u += '&sort=' + f.sort;
   if (['both', 'title', 'abstract', 'fulltext'].includes(f.field)) u += '&field=' + f.field;

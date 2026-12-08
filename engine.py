@@ -2,10 +2,11 @@
 Search Papers, Answer Finder, Source Tracer and Topic Finder all use these functions, so the
 filters (sources, years, Open Access, sort, word-in) behave the same everywhere."""
 import re
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from core import (RESULTS_PER_SOURCE, search_arxiv, search_crossref,
-                  search_openalex, _safe_terms, hide_restricted_abstracts)
+                  search_openalex, _safe_terms, hide_restricted_abstracts, note_error, pop_error)
 from searchhelp import synonym_terms, recency_bonus, citation_points, content_terms, strong_terms
 
 # PubMed and Europe PMC are paused: their abstracts and articles are publisher-copyrighted.
@@ -17,6 +18,12 @@ def to_int(v):
         return int(v)
     except (ValueError, TypeError):
         return None
+
+def _country(code, legacy_ph=None):
+    c = str(code or "").strip().upper()
+    if len(c) == 2 and c.isalpha():
+        return c
+    return "PH" if str(legacy_ph).lower() in ("1", "true") else ""     # old history links used ph=1
 
 def read_filters(get):
     """Read the shared filters. `get` is request.args.get, or a dict's .get (JSON body)."""
@@ -40,7 +47,7 @@ def read_filters(get):
         "recent_pref": str(get("recent")).lower() in ("1", "true"),
         "smart":     str(get("smart")).lower() in ("1", "true"),
         "kind":      get("kind") if get("kind") in ("review", "journal") else "",   # reviews only / published journal articles only
-        "ph":        str(get("ph")).lower() in ("1", "true"),                       # Philippines-related only
+        "country":   _country(get("country"), get("ph")),                           # papers from one country (two-letter code)
     }
 
 def merge_dedupe(papers):
@@ -198,7 +205,7 @@ def rank_score(p, terms, f, weights=None, optional=()):
 
 def _type_ok(p, f):
     """'Reviews only', 'published journal articles only' and 'Philippines-related' (rules are in searchplus.py)."""
-    if not (f.get("kind") or f.get("ph")):
+    if not (f.get("kind") or f.get("country")):
         return True
     try:
         from searchplus import type_ok
@@ -230,34 +237,72 @@ def apply_filters_and_sort(papers, f, query=""):
         out.sort(key=lambda x: x.get("citations") or 0, reverse=True)
     return out
 
+_SRC_CACHE, _SRC_TTL = {}, 600          # repeat searches within 10 minutes are answered from memory
+
+def _cache_key(query, page, f, per_source, loose):
+    pool = f["sort"] if f["sort"] != "match" else ("recent" if f.get("recent_pref") else "cited")
+    return (query, page, tuple(sorted(f["sources"])), f["year_from"], f["year_to"], bool(f["oa_only"]), pool,
+            f["field"], bool(loose), f.get("kind") or "", f.get("country") or "", per_source)
+
+def _record(f, label, n, err, secs, cached=False):
+    """What happened with each source (first search of the request wins). The page turns this into plain-language notes."""
+    st = f.setdefault("src_status", {})
+    if label not in st:
+        st[label] = {"n": n, "err": err, "secs": secs, "cached": cached}
+
+def _run_job(name, fn, *a, **k):
+    t = time.time()
+    try:
+        res = fn(*a, **k)
+    except Exception:
+        res = None
+        note_error("failed")
+    return name, res, pop_error(), round(time.time() - t, 1)
+
 def search_sources(query, page, f, per_source=RESULTS_PER_SOURCE, loose=False):
-    """Ask every selected source in parallel. Returns (raw_papers, openalex_total)."""
+    """Ask every selected source in parallel. Returns (raw_papers, openalex_total).
+    Answers are remembered for 10 minutes (only when every source answered), and what each source did is noted in f["src_status"]."""
+    key = _cache_key(query, page, f, per_source, loose)
+    hit = _SRC_CACHE.get(key)
+    if hit and time.time() - hit[0] < _SRC_TTL:
+        for label, n in hit[3].items():
+            _record(f, label, n, "", 0, True)
+        return [dict(p) for p in hit[1]], hit[2]
     pool_sort = f["sort"]
     if pool_sort == "match":              # the sources can only pre-sort by citations or date,
         pool_sort = "recent" if f.get("recent_pref") else "cited"   # so we collect that pool and re-rank it ourselves
     kw = dict(year_from=f["year_from"], year_to=f["year_to"], oa_only=f["oa_only"],
               sort=pool_sort, field=f["field"], loose=loose)
     fns = {"openalex": search_openalex, "arxiv": search_arxiv, "crossref": search_crossref}
-    raw, total = [], 0
+    raw, total, counts, failed = [], 0, {}, False
     with ThreadPoolExecutor(max_workers=5) as ex:
-        jobs = {ex.submit(fns[s], query, page, per_source, **kw): s for s in f["sources"] if s in fns}
-        xf = ",".join(x for x in ("authorships.countries:PH" if f.get("ph") else "",
+        futs = [ex.submit(_run_job, s, fns[s], query, page, per_source, **kw) for s in f["sources"] if s in fns]
+        xf = ",".join(x for x in (("authorships.countries:" + f["country"]) if f.get("country") else "",
                                   "type:review" if f.get("kind") == "review" else "",
                                   "type:article" if f.get("kind") == "journal" else "") if x)
         if xf and "openalex" in f["sources"]:          # a second OpenAlex search made only of what the filters ask for,
-            jobs[ex.submit(search_openalex, query, page, per_source, extra_filter=xf, **kw)] = "openalex_x"   # so the pool is not empty
-        for fut in as_completed(jobs):
-            try:
-                res = fut.result()
-                if jobs[fut] in ("openalex", "openalex_x"):
-                    papers, count = res
-                    if (jobs[fut] == "openalex_x") == bool(xf):
-                        total += count
-                    raw.extend(papers)
-                else:
-                    raw.extend(res)
-            except Exception:
-                pass
+            futs.append(ex.submit(_run_job, "openalex_x", search_openalex, query, page, per_source, extra_filter=xf, **kw))   # so the pool is not empty
+        for fut in as_completed(futs):
+            name, res, err, secs = fut.result()
+            label = SOURCE_LABELS.get(name)
+            if res is None:
+                papers, count = [], 0
+            elif name in ("openalex", "openalex_x"):
+                papers, count = res
+            else:
+                papers, count = res, 0
+            if name in ("openalex", "openalex_x") and (name == "openalex_x") == bool(xf):
+                total += count
+            raw.extend(papers)
+            if label:
+                _record(f, label, len(papers), err, secs)
+                counts[label] = len(papers)
+                failed = failed or bool(err)
+    if not failed and raw:
+        if len(_SRC_CACHE) > 200:
+            for k in sorted(_SRC_CACHE, key=lambda x: _SRC_CACHE[x][0])[:60]:
+                _SRC_CACHE.pop(k, None)
+        _SRC_CACHE[key] = (time.time(), [dict(p) for p in raw], total, counts)
     return raw, total
 
 def search_papers(query, page, f, per_source=RESULTS_PER_SOURCE, loose=False):

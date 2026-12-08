@@ -554,6 +554,18 @@ def _safe_terms(query):
 def _terms(query):
     return [t for t in re.split(r"\s+", (query or "").strip()) if t]
 
+# What went wrong in the last search of THIS thread, so the page can say which source had trouble.
+_TL = threading.local()
+def note_error(msg):
+    _TL.err = msg
+def pop_error():
+    e = getattr(_TL, "err", "")
+    _TL.err = ""
+    return e
+def _err_word(exc):
+    n = type(exc).__name__.lower()
+    return "timeout" if "timeout" in n else "unreachable"
+
 def _year_bounds(year_from, year_to):
     return (str(year_from) if year_from else None, str(year_to) if year_to else None)
 
@@ -590,9 +602,13 @@ def search_openalex(query, page=1, per_page=RESULTS_PER_SOURCE,
         try:
             resp = requests.get(OPENALEX_URL, params=params, timeout=15)
             data = resp.json()
-        except Exception:
+        except Exception as e:
+            note_error(_err_word(e))
             continue
+        if not resp.ok:
+            note_error("busy" if resp.status_code == 429 else "error %d" % resp.status_code)
         if resp.ok and data.get("results"):
+            note_error("")
             return [format_paper(p) for p in data["results"]], data.get("meta", {}).get("count", 0)
     return [], 0
 
@@ -652,16 +668,19 @@ def search_arxiv(query, page=1, per_page=RESULTS_PER_SOURCE,
     if hit and time.time() - hit[0] < _AX_TTL:
         return [dict(p) for p in hit[1]]
     if not _arxiv_wait():
+        note_error("skipped")
         return []                                   # arXiv asks for one request every 3 seconds; skip rather than queue for long
     ckey = tuple(sorted((k, str(v)) for k, v in params.items()))
     hit = _AX_CACHE.get(ckey)
     if hit and time.time() - hit[0] < _AX_TTL:
         return [dict(p) for p in hit[1]]
     if not _arxiv_wait():
+        note_error("skipped")
         return []                                   # arXiv asks for one request every 3 seconds; skip rather than queue for long
     try:
         resp = requests.get("https://export.arxiv.org/api/query", params=params, timeout=15)
         if not resp.ok:
+            note_error("busy" if resp.status_code in (429, 503) else "error %d" % resp.status_code)
             return []
         root    = ET.fromstring(resp.text)
         ns      = {"atom": "http://www.w3.org/2005/Atom"}
@@ -691,7 +710,8 @@ def search_arxiv(query, page=1, per_page=RESULTS_PER_SOURCE,
             _AX_CACHE.clear()
         _AX_CACHE[ckey] = (time.time(), [dict(p) for p in results])
         return results
-    except Exception:
+    except Exception as e:
+        note_error(_err_word(e))
         return []
 
 # ─── PUBMED ──────────────────────────────────────────────────────────
@@ -717,6 +737,7 @@ def search_crossref(query, page=1, per_page=RESULTS_PER_SOURCE,
             timeout=15,
             headers={"User-Agent": "Sturch/3.0 (mailto:sturch.support@gmail.com)"})
         if not resp.ok:
+            note_error("busy" if resp.status_code in (429, 503) else "error %d" % resp.status_code)
             return []
         results = []
         for p in resp.json().get("message", {}).get("items", []):
@@ -747,7 +768,8 @@ def search_crossref(query, page=1, per_page=RESULTS_PER_SOURCE,
                 "ref_warning": "Auto-generated — verify before academic use",
             })
         return results
-    except Exception:
+    except Exception as e:
+        note_error(_err_word(e))
         return []
 
 # ─── EUROPE PMC ──────────────────────────────────────────────────────

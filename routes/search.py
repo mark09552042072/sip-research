@@ -50,7 +50,7 @@ def _log_search(user, query, count, f, tags_raw):
            "filters": {"tags": tags, "sources": [] if every_source else f["sources"],
                        "year_from": f["year_from"], "year_to": f["year_to"],
                        "oa": f["oa_only"], "sort": f["sort"], "field": f["field"],
-                       "kind": f.get("kind") or "", "ph": bool(f.get("ph"))}}
+                       "kind": f.get("kind") or "", "country": f.get("country") or ""}}
     ok, _, _ = sb_try("POST", "search_logs", data=row)
     if not ok:
         row.pop("filters")
@@ -86,6 +86,31 @@ def _partial_matches(query, page, f, have_keys):
 
 def _key(p):
     return (p.get("doi") or p.get("title") or "").lower()
+
+def _safe_call(fn, *a):
+    try:
+        return fn(*a)
+    except Exception:
+        return []
+
+_SRC_WORDS = {"timeout": "took too long to answer", "busy": "is busy right now and asked us to slow down",
+              "unreachable": "could not be reached", "failed": "had a problem",
+              "skipped": "was skipped to respect its one-request-every-3-seconds rule"}
+
+def _source_notes(f):
+    """Plain-language lines about sources that had trouble. Empty when everything answered."""
+    st = f.get("src_status") or {}
+    bad = {n: s["err"] for n, s in st.items() if s.get("err")}
+    if not bad:
+        return []
+    if len(bad) == len(st):
+        return ["None of the sources answered, which is usually a short outage. Wait a minute and search again."]
+    got = [n for n, s in st.items() if n not in bad and s.get("n")]
+    notes = []
+    for n, e in bad.items():
+        word = _SRC_WORDS.get(e) or ("had a problem (" + e + ")")
+        notes.append("%s %s%s." % (n, word, (", so these results come from " + " and ".join(got)) if got else ""))
+    return notes
 
 def _synonym_matches(query, page, f, have_keys):
     """Papers that use a synonym instead of one of your words (student -> learner, ...).
@@ -156,6 +181,9 @@ def _run_search_local(query, page, user, log=True, post=None):
         except Exception:
             pass
     sq = search_query(query)          # words that must match: little words (the, of, vs) and generic words (effect, study) are not required
+    sem_future = None
+    if page == 1 and f.get("smart"):                 # the meaning search starts now, while the normal search runs
+        sem_future = ThreadPoolExecutor(max_workers=1).submit(_semantic_matches, query, f)
     raw, total = search_sources(sq, page, f)
     results = _rank(apply_filters_and_sort(merge_dedupe(raw), f, sq), query, f)
     strict_count = len(results)
@@ -163,22 +191,31 @@ def _run_search_local(query, page, user, log=True, post=None):
     relaxed = False
     if page == 1 and len(results) < 10:
         keys = {_key(p) for p in results}
+        with ThreadPoolExecutor(max_workers=2) as ex2:           # the two extra searches run at the same time
+            fs = ex2.submit(_safe_call, _synonym_matches, sq, page, f, set(keys))
+            fp = ex2.submit(_safe_call, _partial_matches, sq, page, f, set(keys))
+            syn_raw, part_raw = fs.result() or [], fp.result() or []
         try:                                                     # 1) same meaning, different word
-            syn = _rank(_synonym_matches(sq, page, f, keys), query, f)[:10]
+            syn = _rank(syn_raw, query, f)[:10]
             if syn:
                 results = results + syn
         except Exception:
             pass
         try:                                                     # 2) papers with only some of the words
             keys = {_key(p) for p in results}
-            extra = _rank(_partial_matches(sq, page, f, keys), query, f, resort=False)[:20 - len(results)]
+            part_raw = [p for p in part_raw if _key(p) not in keys]
+            extra = _rank(part_raw, query, f, resort=False)[:20 - len(results)]
             if extra:
                 results = results + extra
                 relaxed = True
         except Exception:
             pass
     if page == 1 and f.get("smart"):
-        results = _add_smart(results, query, f, sq)
+        try:
+            sem = sem_future.result() if sem_future else None
+        except Exception:
+            sem = []
+        results = _add_smart(results, query, f, sq, sem)
         results = _ai_rerank(results, query, f)
     if post:                              # operators ("phrase", -word, author:) are checked before abstracts are hidden
         results = post(results)
@@ -203,6 +240,7 @@ def _run_search_local(query, page, user, log=True, post=None):
             "did_you_mean": suggestion,
             "smart_hits": sum(1 for p in results if p.get("smart")),
             "smart_state": f.get("smart_state", ""), "smart_auto": bool(f.get("smart_auto")),
+            "source_notes": _source_notes(f),
             "sources_used": [SOURCE_LABELS[s] for s in f["sources"]],
             "ref_disclaimer": "References auto-generated — verify before academic use"}
 
@@ -290,6 +328,8 @@ try:
 except ValueError:
     SMART_DAILY_LIMIT = 80
 _smart_day = {"day": None, "n": 0}
+import time as _time
+_SEM_CACHE = {}                              # the same meaning search within 10 minutes is answered from memory (no quota used)
 
 def _semantic_matches(query, f):
     """Up to 50 papers whose meaning is closest to the search, in OpenAlex's order. [] if off/failed."""
@@ -299,6 +339,11 @@ def _semantic_matches(query, f):
         f["smart_state"] = "unavailable"; return []
     if f.get("field") == "fulltext":
         f["smart_state"] = "fulltext"; return []
+    ck = (query[:300], f["year_from"], f["year_to"], bool(f["oa_only"]))
+    hit = _SEM_CACHE.get(ck)
+    if hit and _time.time() - hit[0] < 600:
+        f["smart_state"] = "ok" if hit[1] else "none"
+        return [dict(p) for p in hit[1]]
     today = datetime.now().date().isoformat()
     if _smart_day["day"] != today:
         _smart_day["day"], _smart_day["n"] = today, 0
@@ -320,6 +365,10 @@ def _semantic_matches(query, f):
             f["smart_state"] = "error"; return []
         out = [format_paper(p) for p in resp.json().get("results", [])]
         f["smart_state"] = "ok" if out else "none"
+        if out:
+            if len(_SEM_CACHE) > 100:
+                _SEM_CACHE.clear()
+            _SEM_CACHE[ck] = (_time.time(), [dict(p) for p in out])
         return out
     except Exception:
         f["smart_state"] = "error"; return []
@@ -348,10 +397,11 @@ def _smart_diag(query):
     out["ai"] = smartrank.diag()
     return out
 
-def _add_smart(results, query, f, sq):
+def _add_smart(results, query, f, sq, sem=None):
     """Papers the rules AND the meaning search both found get a bonus; a few papers only the meaning
     search found are added, marked 'similar meaning'. Returns the new list."""
-    sem = _semantic_matches(query, f)
+    if sem is None:
+        sem = _semantic_matches(query, f)
     if not sem:
         return results
     f2 = dict(f); f2["field"] = "both"

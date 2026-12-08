@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="oZpY9svmka-mPNF1Bp2Wr7GkmhslZ315Jik_dEEYQL0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- ═══════════════════════════════════════════════════
+       SEO — searchability & visibility
+  ═══════════════════════════════════════════════════ -->
+  <title>Search Academic Papers: Free Research Paper Finder | Sturch</title>
+  <meta name="description"  content="Free academic paper search for students. Find papers from OpenAlex, arXiv and Crossref, open the original article, and cite in APA, MLA, Chicago or Harvard."/>
+  <meta name="keywords"     content="free academic paper search, research paper finder, scholarly article finder, find academic papers by title, search research papers by author, search open access research articles, RRL finder, find related literature, free scholarly search engine for students, google scholar alternative, sturch, stu rch, student research, study research, studies research, student research tool"/>
+  <meta name="author"       content="Sturch"/>
+  <meta name="theme-color"  content="#2f5bea"/>
+  <link rel="canonical"     href="{{ site_url }}/search"/>
+
+  <!-- Open Graph — social sharing preview -->
+  <meta property="og:type"        content="website"/>
+  <meta property="og:site_name"   content="Sturch"/>
+  <meta property="og:title"       content="Search Academic Papers: Free Research Paper Finder | Sturch"/>
+  <meta property="og:description" content="Free academic paper search for students. Find papers from OpenAlex, arXiv and Crossref, open the original article, and cite in APA, MLA, Chicago or Harvard."/>
+  <meta property="og:url"         content="{{ site_url }}/search"/>
+  <meta property="og:image"       content="{{ site_url }}/static/og-image.png"/>
+  <meta property="og:image:width"  content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:locale"      content="en_US"/>
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image"/>
+  <meta name="twitter:site"        content="@sturch_app"/>
+  <meta name="twitter:title"       content="Search Academic Papers: Free Research Paper Finder | Sturch"/>
+  <meta name="twitter:description" content="Free academic paper search for students. Find papers from OpenAlex, arXiv and Crossref, open the original article, and cite in APA, MLA, Chicago or Harvard."/>
+  <meta name="twitter:image"       content="{{ site_url }}/static/og-image.png"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+<script>
+/* apply the saved theme before first paint (same key as the home page); first visit follows the device */
+(function(){try{var t=localStorage.getItem('sturch_theme');
+ if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+ document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root,[data-theme="light"]{
+  --bg:#f5f8ff;--hero:#e9f0ff;--surf:#ffffff;--surf2:#f1f5fd;--surf3:#e4ebfb;
+  --border:#dfe6f5;--accent:#2f5bea;--accent-h:#2449c4;--accent-soft:#e6edff;--accent2:#6b4de0;
+  --gold:#a86a00;--green:#12805c;--green-bg:#dcf5ea;--red:#c93a3a;--orange:#b8560f;
+  --text:#14203d;--muted:#5d6b8c;--shadow:0 1px 2px rgba(25,45,100,.06),0 6px 18px rgba(25,45,100,.06);
+  --mono:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:var(--mono);--sans:var(--mono);--r:12px;
+}
+[data-theme="dark"]{
+  --bg:#0a1020;--hero:#0d1630;--surf:#111a30;--surf2:#17223d;--surf3:#1f2c4d;
+  --border:#25314f;--accent:#4d7bff;--accent-h:#6a90ff;--accent-soft:#1a2850;--accent2:#9d86ff;
+  --gold:#f0c35a;--green:#4fd6a0;--green-bg:#123a2d;--red:#f27a7a;--orange:#f0914b;
+  --text:#e8eeff;--muted:#9aa8c9;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65}
+#app{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.hidden{display:none!important}
+code{font-family:var(--mono);font-size:.85em;background:var(--surf2);padding:1px 5px;border-radius:4px}
+
+/* ── Header ── */
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.logo{font-family:var(--serif);font-size:1.4rem;display:flex;align-items:center;gap:6px}
+.logo span{color:var(--accent)}
+.beta{font-size:.62rem;background:rgba(157,110,245,.1);border:1px solid rgba(157,110,245,.2);color:var(--accent2);padding:2px 7px;border-radius:4px;font-family:var(--mono)}
+.header-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.user-pill{font-size:.75rem;color:var(--muted);background:var(--surf2);border:1px solid var(--border);border-radius:20px;padding:4px 11px}
+
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:var(--r);font-family:var(--sans);font-size:.82rem;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surf2);color:var(--text);transition:all .2s;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--surf3);border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+.btn.primary:hover{background:#3d7fd8}
+.btn.sm{padding:5px 10px;font-size:.76rem}
+.btn.xs{padding:3px 8px;font-size:.71rem}
+.btn.danger{background:rgba(240,106,106,.08);border-color:rgba(240,106,106,.18);color:var(--red)}
+.btn.gold{background:rgba(232,184,75,.1);border-color:rgba(232,184,75,.3);color:var(--gold)}
+.btn.green{background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.2);color:var(--green)}
+
+/* ── Notice ── */
+.notice{display:flex;align-items:flex-start;gap:10px;background:rgba(240,145,75,.06);border:1px solid rgba(240,145,75,.18);border-radius:var(--r);padding:10px 13px;font-size:.78rem;margin:14px 0 0}
+.notice a{color:var(--orange)}
+.notice strong{color:var(--orange)}
+.notice-x{background:none;border:none;color:var(--muted);cursor:pointer;margin-left:auto;flex-shrink:0;font-size:1rem}
+
+/* ── Search ── */
+.search-section{margin:20px 0 14px}
+.search-wrap{display:flex;gap:8px;position:relative}
+.search-wrap .si{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-wrap input{flex:1;padding:12px 15px 12px 42px;background:var(--surf);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--sans);font-size:.93rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,141,232,.1)}
+.search-wrap input::placeholder{color:var(--muted)}
+
+/* ── Tag chips ── */
+.tags-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.tags-wrap:empty{display:none}
+.tag-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;background:rgba(79,141,232,.12);border:1px solid rgba(79,141,232,.28);color:var(--accent);font-size:.76rem;font-weight:500;animation:fadeUp .15s ease}
+.tag-chip .tag-x{cursor:pointer;opacity:.6;font-size:.88rem;line-height:1;padding:0 2px}
+.tag-chip .tag-x:hover{opacity:1}
+
+/* ── Suggestion chips ── */
+.suggest-wrap{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.suggest-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:4px;line-height:2}
+.suggest-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;background:var(--surf2);border:1px solid var(--border);color:var(--muted);font-size:.73rem;cursor:pointer;transition:all .15s}
+.suggest-chip:hover{border-color:var(--accent);color:var(--accent);background:rgba(79,141,232,.06)}
+
+/* ── Filters (one tidy collapsible panel) ── */
+.search-wrap input{min-width:0}
+.search-wrap .btn{flex:none}
+.hint{font-size:.72rem;color:var(--muted);margin:7px 2px 0}
+.fx{margin-top:12px;background:var(--surf);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.fx-head{width:100%;display:flex;align-items:center;gap:8px;padding:10px 13px;min-height:46px;background:none;border:0;color:var(--text);font-family:var(--sans);font-size:.86rem;font-weight:600;cursor:pointer;text-align:left}
+.fx-count{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font:600 .68rem/20px var(--mono);text-align:center}
+.fx-count[data-n="0"]{display:none}
+.fx-sum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-weight:400;font-size:.76rem}
+.fx-caret{flex:none;color:var(--muted);font-size:.8rem;transition:transform .2s}
+.fx.open .fx-caret{transform:rotate(180deg)}
+.fx-panel{display:none;padding:2px 13px 13px;border-top:1px solid var(--border)}
+.fx.open .fx-panel{display:block}
+.fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 10px;margin-top:12px}
+.fx-field{min-width:0}
+.fx-field label,.fx-label{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:5px}
+.fx-field .filter-input{width:100%;min-width:0;padding:10px 11px;border-radius:9px;font-size:.84rem;background:var(--surf2)}
+.fx-field select.filter-input{font-family:var(--sans);appearance:none;-webkit-appearance:none;padding-right:28px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.fx-oa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:11px 13px;min-height:46px;border:1px solid var(--border);border-radius:10px;background:var(--surf2);color:var(--text);font-size:.86rem;cursor:pointer;user-select:none;transition:border-color .15s}
+.fx-oa small{display:block;color:var(--muted);font-size:.7rem;margin-top:1px}
+.fx-oa .sw{flex:none;position:relative;width:40px;height:23px;border-radius:12px;background:var(--surf3);border:1px solid var(--border);transition:background .2s,border-color .2s}
+.fx-oa .sw::after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.fx-oa.active{border-color:rgba(62,207,142,.5)}
+.fx-oa.active .sw{background:rgba(62,207,142,.22);border-color:var(--green)}
+.fx-oa.active .sw::after{transform:translateX(17px);background:var(--green)}
+.fx-group{margin-top:14px}
+.src-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:0}
+.src-chip{font-size:.78rem;padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:var(--surf2);color:var(--muted);cursor:pointer;transition:all .15s;user-select:none}
+.src-chip.active{border-color:var(--accent);color:var(--accent);background:rgba(79,141,232,.1)}
+.fx-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.fx-reset{background:none;border:1px solid var(--border);border-radius:9px;color:var(--muted);font-family:var(--sans);font-size:.78rem;padding:8px 14px;min-height:38px;cursor:pointer}
+.fx-reset:hover{border-color:var(--accent);color:var(--accent)}
+.filter-hint{font-size:.7rem;color:var(--muted)}
+.filter-input{width:88px;padding:5px 9px;background:var(--surf);border:1px solid var(--border);border-radius:7px;color:var(--text);font-family:var(--mono);font-size:.76rem;outline:none}
+.filter-input:focus{border-color:var(--accent)}
+/* "Try:" topics scroll sideways on phones instead of stacking into 4 rows */
+.suggest-wrap{display:flex;flex-wrap:nowrap;gap:6px;margin:10px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.suggest-wrap::-webkit-scrollbar{display:none}
+.suggest-wrap .suggest-chip,.suggest-wrap .suggest-label{flex:none;white-space:nowrap}
+.suggest-chip{padding:6px 12px;font-size:.78rem}
+@media (min-width:760px){
+  .suggest-wrap{flex-wrap:wrap;overflow:visible}
+  .fx-grid{grid-template-columns:repeat(4,1fr)}
+  .fx-oa{max-width:420px}
+}
+
+/* ── Stats bar ── */
+.stats-bar{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:9px 13px;flex:1;min-width:90px}
+.stat .val{font-family:var(--mono);font-size:.92rem;font-weight:600;color:var(--accent)}
+.stat .lbl{font-size:.66rem;color:var(--muted)}
+
+/* ── Toolbar ── */
+.toolbar{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap}
+.toolbar .count{flex:1;font-size:.8rem;color:var(--muted)}
+.toolbar .count strong{color:var(--text)}
+#results{display:flex;flex-direction:column;gap:9px}
+
+/* ── Citation counter ── */
+.cite-counter{font-size:.75rem;font-family:var(--mono);color:var(--muted);background:var(--surf2);border:1px solid var(--border);border-radius:20px;padding:3px 10px}
+.cite-counter.active{border-color:rgba(232,184,75,.3);color:var(--gold)}
+
+/* ── Card ── */
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .2s;animation:fadeUp .3s ease both}
+.card:hover{border-color:rgba(79,141,232,.22)}
+.card-head{display:flex;align-items:flex-start;gap:11px;padding:13px 15px 9px;cursor:pointer}
+.card-num{font-family:var(--mono);font-size:.66rem;color:var(--muted);min-width:22px;margin-top:3px;flex-shrink:0}
+.card-info{flex:1;min-width:0}
+.card-title{font-family:var(--serif);font-size:.94rem;line-height:1.4;margin-bottom:4px}
+.card-meta{display:flex;flex-wrap:wrap;gap:5px;font-size:.76rem;color:var(--muted)}
+.card-meta .journal{font-style:italic}
+.cite-b{font-family:var(--mono);font-size:.68rem;padding:1px 7px;border-radius:20px}
+.oa-b{font-size:.66rem;padding:1px 7px;border-radius:20px;background:rgba(62,207,142,.07);border:1px solid rgba(62,207,142,.18);color:var(--green)}
+.src-b{font-size:.63rem;padding:1px 7px;border-radius:20px;white-space:nowrap}
+.src-openalex{background:rgba(79,141,232,.1);border:1px solid rgba(79,141,232,.22);color:#4f8de8}
+.src-semantic{background:rgba(157,110,245,.1);border:1px solid rgba(157,110,245,.22);color:#9d6ef5}
+.src-arxiv{background:rgba(240,145,75,.1);border:1px solid rgba(240,145,75,.22);color:#f0914b}
+.src-pubmed{background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.22);color:#3ecf8e}
+.chevron{color:var(--muted);transition:transform .25s;flex-shrink:0}
+.card[data-open="true"] .chevron{transform:rotate(180deg)}
+.card-body{padding:0 15px 11px 49px}
+.abstract-block{background:var(--surf2);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:9px 12px;font-size:.85rem;line-height:1.7;margin-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.chip{display:inline-flex;align-items:center;font-size:.68rem;padding:2px 8px;border-radius:20px;cursor:pointer;background:rgba(157,110,245,.08);border:1px solid rgba(157,110,245,.18);color:var(--accent2)}
+.chip:hover{background:rgba(157,110,245,.18)}
+.card-foot{display:flex;align-items:center;gap:6px;padding:7px 15px 11px 49px;border-top:1px solid var(--border);flex-wrap:wrap}
+.apa-text{flex:1;font-size:.72rem;color:var(--muted);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.card[data-open="true"] .apa-text{white-space:normal;overflow:visible}
+.ref-warn{font-size:.66rem;padding:1px 7px;border-radius:20px;background:rgba(240,145,75,.07);border:1px solid rgba(240,145,75,.18);color:var(--orange);white-space:nowrap}
+.foot-btns{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+
+/* ── Load more ── */
+.load-more-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0;padding:13px;background:var(--surf);border:1px dashed rgba(79,141,232,.25);border-radius:var(--r)}
+.load-more-bar span{font-size:.8rem;color:var(--muted)}
+
+/* ── States ── */
+.state{text-align:center;padding:60px 20px;color:var(--muted)}
+.state .big{font-size:2rem;margin-bottom:10px}
+.state h3{font-family:var(--serif);font-size:1.15rem;color:var(--text);margin-bottom:6px}
+.spinner{width:26px;height:26px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 13px}
+
+/* ── Paywall ── */
+
+
+/* ── Toast ── */
+#toast{position:fixed;bottom:20px;right:20px;pointer-events:auto;background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:9px 15px;font-size:.83rem;box-shadow:0 8px 28px rgba(0,0,0,.5);z-index:300;transform:translateY(50px);opacity:0;transition:all .3s;max-width:280px}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ── Modal ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .2s}
+.overlay.hidden{display:none}
+.modal{background:var(--surf);border:1px solid var(--border);border-radius:14px;max-width:600px;width:100%;max-height:88vh;overflow-y:auto;padding:22px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal-x{position:absolute;top:11px;right:11px;background:var(--surf2);border:1px solid var(--border);border-radius:6px;width:27px;height:27px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:.9rem}
+.modal h2{font-family:var(--serif);font-size:1.1rem;line-height:1.4;margin-bottom:12px}
+.warn-box{font-size:.73rem;color:var(--orange);background:rgba(240,145,75,.07);border:1px solid rgba(240,145,75,.18);border-radius:6px;padding:8px 11px;margin:7px 0}
+.ref-box{background:var(--surf2);border-radius:7px;padding:9px 12px;font-size:.78rem;font-style:italic;color:var(--muted);margin:7px 0;line-height:1.6}
+
+/* ── Saved/History panels ── */
+.panel-empty{text-align:center;padding:36px 16px;color:var(--muted);font-size:.85rem}
+.panel-empty .big{font-size:1.7rem;margin-bottom:7px}
+.saved-card{background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:11px 13px;margin-bottom:7px}
+.saved-card-title{font-family:var(--serif);font-size:.86rem;line-height:1.3;margin-bottom:4px}
+.saved-card-meta{font-size:.73rem;color:var(--muted)}
+.saved-card-actions{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.history-item{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--surf2);border:1px solid var(--border);border-radius:8px;margin-bottom:5px;cursor:pointer;transition:border-color .15s}
+.history-item:hover{border-color:var(--accent)}
+.history-query{flex:1;font-size:.84rem;font-weight:500}
+.history-meta{font-size:.7rem;color:var(--muted);font-family:var(--mono);text-align:right}
+.col-item{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--surf2);border:1px solid var(--border);border-radius:8px;margin-bottom:5px;cursor:pointer;transition:border-color .15s}
+.col-item:hover{border-color:var(--accent)}
+.col-name{flex:1;font-size:.88rem;font-weight:500}
+.col-input{width:100%;padding:8px 11px;background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--sans);font-size:.84rem;outline:none;margin-bottom:7px}
+.col-input:focus{border-color:var(--accent)}
+.col-select{width:100%;padding:8px 11px;background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--sans);font-size:.84rem;outline:none;margin-bottom:7px}
+.col-select:focus{border-color:var(--accent)}
+
+/* ── Tutorial ── */
+.tutorial-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);z-index:400;display:flex;align-items:center;justify-content:center;padding:16px}
+.tutorial-overlay.hidden{display:none}
+.tutorial-box{background:var(--surf);border:1px solid var(--border);border-radius:16px;max-width:460px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.tutorial-box h2{font-family:var(--serif);font-size:1.25rem;margin-bottom:5px}
+.tutorial-box .sub{font-size:.8rem;color:var(--muted);margin-bottom:18px}
+.t-step{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px;padding:10px 12px;background:var(--surf2);border-radius:8px;border:1px solid var(--border)}
+.t-step .icon{font-size:1.2rem;flex-shrink:0}
+.t-step .txt{font-size:.82rem;line-height:1.5}
+.t-step .txt strong{color:var(--text);display:block;margin-bottom:2px}
+.t-step .txt span{color:var(--muted)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:600px){
+  .stats-bar{flex-direction:column}
+  .card-body,.card-foot{padding-left:15px}
+  .card-num{display:none}
+  .card-foot{flex-direction:column;align-items:flex-start;gap:5px}
+  .apa-text{width:100%;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .card[data-open="true"] .apa-text{white-space:normal!important;overflow:visible!important}
+  .foot-btns{width:100%;flex-wrap:wrap}
+  .header-right{gap:4px}
+}
+/* ── Phone tidy-ups for the results header ── */
+@media (max-width:640px){
+  .stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{min-width:0;padding:9px 11px}
+  .toolbar .count{flex:1 1 100%}
+  .toolbar .btn.sm,.toolbar .cite-counter{flex:1 1 auto;justify-content:center;text-align:center}
+}
+@media (max-width:520px){
+  .user-pill{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+
+
+/* ── Simple / Advanced mode ── */
+body.simple .adv-only{display:none!important}
+body.adv .simple-only{display:none!important}
+.mode-sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:.76rem;font-weight:500;color:var(--muted);padding:4px 4px 4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--surf2)}
+.mode-sw input{position:absolute;opacity:0;pointer-events:none}
+.mode-sw .sw{position:relative;width:36px;height:21px;border-radius:11px;background:var(--surf3);border:1px solid var(--border);transition:background .2s,border-color .2s}
+.mode-sw .sw::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.mode-sw input:checked + .sw{background:rgba(79,141,232,.2);border-color:var(--accent)}
+.mode-sw input:checked + .sw::after{transform:translateX(15px);background:var(--accent)}
+.mode-sw input:focus-visible + .sw{box-shadow:0 0 0 3px rgba(79,141,232,.3)}
+body.adv .mode-sw{color:var(--accent);border-color:rgba(79,141,232,.35)}
+.sbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.sbar label{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted)}
+.sbar select{padding:7px 28px 7px 10px;background:var(--surf);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--sans);font-size:.82rem;outline:none}
+.sbar select:focus{border-color:var(--accent)}
+.sbar .s-chk{cursor:pointer;color:var(--text)}
+.sbar .s-chk input{width:16px;height:16px;accent-color:var(--accent)}
+.simple-note{font-size:.72rem;color:var(--muted);margin:12px 2px 0}
+.simple-more{font-size:.74rem;color:var(--muted);margin:6px 2px 0}
+.simple-more a{cursor:pointer}
+.s-card{padding:14px 16px}
+.s-title{font-family:var(--serif);font-size:1.05rem;line-height:1.4;margin-bottom:3px}
+.s-title a{color:var(--accent)}
+.s-meta{font-size:.8rem;color:#3f9a6e;margin-bottom:5px}
+[data-theme="light"] .s-meta{color:#2a7a52}
+.s-meta .journal{font-style:italic}
+.s-snip{font-size:.86rem;line-height:1.6;color:var(--text);opacity:.88;margin-bottom:7px}
+.s-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.78rem;color:var(--muted)}
+.s-free{color:var(--green);font-weight:500}
+.s-link{background:none;border:0;padding:0;font-family:var(--sans);font-size:.78rem;color:var(--accent);cursor:pointer}
+.s-link:hover{text-decoration:underline}
+.s-link.gold{color:var(--gold);background:none;border:0}
+body.simple .toolbar{margin-top:16px}
+@media(max-width:520px){.sbar{gap:10px}}
+
+/* ═════════ Sturch redesign (matches the new home page) ═════════ */
+body{font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+a:hover{text-decoration:none}
+.btn{border-radius:10px;min-height:40px;padding:0 16px;font-weight:600}
+.btn.sm{min-height:40px;padding:0 13px}
+.btn.xs{min-height:34px}
+.btn.primary{background:var(--accent)}
+.btn.primary:hover{background:var(--accent-h)}
+.btn.gold{color:var(--gold)}
+.sr{position:absolute;left:-9999px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:60px;margin:0 -16px;padding:0 16px;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.3rem;letter-spacing:-.01em;color:var(--text)}
+.sp{flex:1}
+.seg{display:inline-flex;background:var(--surf2);border:1px solid var(--border);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:0 13px;min-height:32px;border-radius:999px;font:600 .82rem var(--sans);color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surf);display:grid;place-items:center;font-size:1.02rem;cursor:pointer;color:var(--text)}
+.icon-btn:hover{border-color:var(--accent)}
+.me{position:relative}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3e92fc,#9357fc);color:#fff;font:700 1rem var(--sans);display:grid;place-items:center;border:0;cursor:pointer}
+.menu{position:absolute;right:0;top:46px;min-width:210px;background:var(--surf);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:none;z-index:40}
+.menu.open{display:block}
+.menu a{display:flex;gap:9px;align-items:center;padding:0 12px;min-height:44px;border-radius:9px;font-size:.92rem;color:var(--text)}
+.menu a:hover{background:var(--surf2)}
+.menu hr{border:0;border-top:1px solid var(--border);margin:4px 0}
+.menu-who{padding:8px 12px;font-size:.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
+.pagehead{display:flex;align-items:center;gap:10px;margin:16px 0 4px}
+.pagehead h1{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.back{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--text);font-size:1.2rem}
+.back:hover{background:var(--surf2)}
+
+/* search box */
+.search-section{margin:12px 0 6px}
+.search-wrap{display:flex;align-items:center;gap:8px;background:var(--surf);border:1.5px solid var(--border);border-radius:999px;padding:5px 5px 5px 46px;box-shadow:var(--shadow)}
+.search-wrap:focus-within{border-color:var(--accent);box-shadow:var(--shadow)}
+.search-wrap .si{left:17px}
+.search-wrap input{border:0;background:none;border-radius:0;padding:0;height:44px;font-size:1rem;box-shadow:none!important;color:var(--text)}
+.search-wrap input:focus{border:0;box-shadow:none}
+.sbtn{flex:none;height:46px;min-width:46px;border-radius:999px;border:0;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 .9rem var(--sans);cursor:pointer;padding:0}
+.sbtn:hover{background:var(--accent-h)}
+.sbtn.busy{opacity:.6}
+body.simple .sbtn .s-lbl{display:none}
+body.adv .sbtn{padding:0 20px}
+body.adv .sbtn .s-ic{display:none}
+.hint{margin:8px 4px 0;font-size:.78rem}
+.tags-wrap{margin:10px 0 0}
+.tag-chip{background:var(--surf);border:1px solid var(--border);color:var(--text);padding:6px 6px 6px 14px;font-size:.84rem;font-weight:500;min-height:36px}
+.tag-chip .tag-x{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;opacity:.7;font-size:1rem}
+.tag-chip .tag-x:hover{background:var(--surf2);opacity:1}
+.tour{display:flex;align-items:flex-start;gap:9px;margin:12px 0 0;max-width:340px;background:var(--accent-soft);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:.84rem;position:relative}
+.tour[hidden]{display:none}
+.tour .s-link{font-size:.84rem;font-weight:600;min-height:32px}
+.tour-x{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:50%}
+.src-block{margin-top:14px}
+.fx-label{font-size:.7rem;font-weight:700;letter-spacing:.08em}
+.src-row{margin-top:6px;gap:8px}
+.src-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:.86rem;font-weight:500;background:var(--surf);color:var(--muted);border:1px solid var(--border)}
+.src-chip::before{content:'';width:26px;height:15px;border-radius:8px;background:var(--surf3);box-shadow:inset 0 0 0 1px var(--border);flex:none;background-image:radial-gradient(circle at 7px 50%,var(--muted) 5px,transparent 5.5px)}
+.src-chip.active{background:var(--surf);color:var(--text);border-color:var(--accent)}
+.src-chip.active::before{background:var(--accent);background-image:radial-gradient(circle at 19px 50%,#fff 5px,transparent 5.5px)}
+
+/* Simple filters row */
+.sbar{gap:10px;margin-top:14px}
+.sbar label{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--muted)}
+.sbar select{min-height:44px;border-radius:10px;background:var(--surf);padding:0 30px 0 12px;color:var(--text);font-size:.88rem;font-weight:500}
+.sbar .s-chk{gap:10px;color:var(--text);min-height:44px;cursor:pointer}
+.sbar .s-chk input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:12px;background:var(--surf3);border:1px solid var(--border);position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sbar .s-chk input::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.sbar .s-chk input:checked{background:var(--accent);border-color:var(--accent)}
+.sbar .s-chk input:checked::after{transform:translateX(18px);background:#fff}
+.simple-more{margin:10px 2px 0;font-size:.82rem}
+.simple-more a{color:var(--accent);font-weight:600}
+.suggest-chip{background:var(--surf);min-height:36px;display:inline-flex;align-items:center;padding:0 14px}
+.suggest-label{line-height:36px}
+
+/* layout: sidebar in Advanced on wide screens */
+.layout{display:block}
+.side{margin-top:14px}
+.fx{margin-top:0;border-radius:14px;box-shadow:var(--shadow)}
+.fx-head{min-height:48px}
+.fx-grid{grid-template-columns:1fr 1fr;gap:12px}
+.fx-field.wide{grid-column:1/-1}
+.fx-field label{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.fx-field .filter-input{min-height:44px;border-radius:10px;font-size:.92rem;font-family:var(--sans);background-color:var(--surf);color:var(--text)}
+.fx-oa{border-radius:12px;min-height:52px}
+.fx-oa.active{border-color:var(--green)}
+.fx-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.fx-reset{min-height:44px;border:0;background:none;color:var(--accent);font-weight:600}
+.sbtn-wide{flex:1;min-height:46px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:700 .95rem var(--sans);cursor:pointer}
+.sbtn-wide:hover{background:var(--accent-h)}
+.hist{margin-top:12px;background:var(--surf);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.hist-head{display:flex;align-items:center;gap:8px;padding:0 6px 0 13px;min-height:46px}
+.hist-title{flex:1;display:flex;align-items:center;gap:8px;min-height:46px;border:0;background:none;color:var(--text);font:600 .86rem var(--sans);cursor:pointer;text-align:left;padding:0}
+.hist-caret{margin-left:auto;color:var(--muted);transition:transform .15s}
+.hist.open .hist-caret{transform:rotate(180deg)}
+.hist-clear{min-height:40px;border:0;background:none;color:var(--accent);font:600 .8rem var(--sans);padding:0 8px;cursor:pointer}
+.hist-body{display:none;border-top:1px solid var(--border);padding:4px 6px 8px}
+.hist.open .hist-body{display:block}
+.hist-row{display:flex;align-items:center;gap:4px;border-radius:9px}
+.hist-row:hover{background:var(--surf2)}
+.hist-q{flex:1;min-width:0;display:block;padding:0 8px;min-height:44px;line-height:44px;color:var(--text);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.hist-t{flex:none;font-size:.7rem;color:var(--muted)}
+.hist-x{flex:none;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:.95rem;border-radius:50%;cursor:pointer}
+.hist-x:hover{color:var(--red,#c93a3a);background:var(--surf3,var(--surf2))}
+.hist-empty{color:var(--muted);font-size:.84rem;padding:10px 8px}
+.hist-all{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;color:var(--accent);font-weight:600;font-size:.84rem;text-decoration:none}
+@media(min-width:900px){
+  body.adv .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
+  body.adv .side{position:sticky;top:76px;margin-top:6px;max-height:calc(100vh - 90px);overflow-y:auto}
+  body.adv .fx-head{cursor:default}
+  body.adv .fx-caret,body.adv .fx-sum{display:none}
+  body.adv .fx-panel{display:block}
+  .fx-grid{grid-template-columns:1fr 1fr}
+  .search-section{max-width:none}
+}
+@media(max-width:899px){.fx-panel{padding-bottom:14px}}
+
+/* stats + toolbar */
+.stats-bar{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:16px 0 4px;padding:0;background:none;border:0;font-size:.9rem;color:var(--muted)}
+.stats-bar strong{color:var(--text)}
+.stats-bar .dot{opacity:.5}
+.toolbar{margin:14px 0 10px;gap:8px}
+.toolbar .count{font-size:.88rem}
+.toolbar .s-link{font-size:.84rem;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+body.simple .toolbar{margin-top:16px}
+.cite-counter{border-radius:999px;font-family:var(--sans)}
+
+/* result cards */
+#results{gap:12px}
+.card.pc{display:flex;gap:14px;padding:16px;border-radius:16px;box-shadow:var(--shadow);overflow:visible}
+.card.pc:hover{border-color:var(--accent)}
+.pc-ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.pc-main{flex:1;min-width:0}
+.pc-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.pc-title{flex:1;min-width:0;font-size:1.02rem;font-weight:700;line-height:1.35;color:var(--accent);overflow-wrap:anywhere}
+.pc-title:hover{text-decoration:underline}
+.pc-badges{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.oa-b{font-size:.74rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--green-bg);border:0;color:var(--green);white-space:nowrap}
+.sm-b{font-size:.74rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--surf2);border:1px solid var(--border);color:var(--accent,#2f5bea);white-space:nowrap}
+.pw-b{font-size:.74rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--surf2);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.src-b{font-size:.72rem;font-weight:600;padding:2px 9px}
+.reftype{font-weight:600}
+.pc-meta{margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pc-meta .journal{font-style:normal}
+.pc-snip{margin-top:8px;font-size:.9rem;line-height:1.55;color:var(--text);opacity:.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc-cites{margin-top:8px;font-size:.82rem;color:var(--muted)}
+.pc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.act{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border-radius:10px;border:1px solid var(--border);background:var(--surf);color:var(--text);font:600 .84rem var(--sans);cursor:pointer;white-space:nowrap}
+.act:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.act.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.act.primary:hover{background:var(--accent-h);color:#fff}
+.act.gold{color:var(--gold);border-color:var(--gold)}
+.act.ghost{border-color:transparent;background:none;color:var(--muted)}
+.card-body{padding:0}
+.abstract-block{background:var(--surf2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;margin-top:12px;font-size:.88rem}
+.card-foot{padding:10px 0 0;border:0;flex-direction:row}
+.chip{background:var(--accent-soft);border:0;color:var(--accent);padding:3px 10px;font-size:.74rem}
+.load-more-bar{border:0;background:none;gap:10px;flex-wrap:wrap}
+.state{padding:48px 16px}
+.state h3{font-family:var(--sans)}
+.notice{border-radius:12px}
+
+.foot{margin:30px -16px 0;border-top:1px solid var(--border);padding:12px 16px 30px;font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 18px}
+.foot nav{display:flex;flex-wrap:wrap}
+.foot nav a{color:var(--muted);min-height:44px;display:inline-flex;align-items:center;padding:0 10px 0 0;margin-right:8px}
+.foot nav a:hover{color:var(--accent)}
+#toast{background:var(--surf);color:var(--text);box-shadow:var(--shadow)}
+
+@media(max-width:600px){
+  .pc-ic{display:none}
+  .card.pc{padding:14px}
+  .pc-top{flex-direction:column;gap:6px}
+  .pc-badges{flex-direction:row;align-items:center}
+  .card-body,.card-foot{padding-left:0}
+  .pc-actions .act{flex:1 1 auto;justify-content:center;padding:0 10px}
+}
+@media(max-width:480px){
+  header.top{gap:6px}
+  .brand{font-size:1.15rem;gap:6px}
+  .seg button{padding:0 10px;font-size:.78rem}
+  .icon-btn{width:38px;height:38px}
+  body.adv .sbtn{padding:0 14px;font-size:.84rem}
+  .search-wrap{padding-left:42px}
+  .search-wrap .si{left:14px}
+}
+@media(max-width:640px){.stats-bar{display:flex!important;grid-template-columns:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pc-missing{font-size:.78rem;color:var(--muted,#777);margin-top:4px}.pc-missing s{opacity:.85;margin-right:4px}
+.relaxed-note{font-size:.8rem;color:var(--muted,#777);margin:0 0 10px}
+mark.hl{background:rgba(255,213,79,.38);color:inherit;border-radius:3px;padding:0 2px}
+.pc-via{font-size:.78rem;color:var(--muted,#777);margin-top:4px}
+.mt-b{font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--border);background:var(--surf2);color:var(--muted)}
+.mt-strong{background:var(--green-bg);color:var(--green);border-color:transparent}
+.mt-partial{color:var(--orange)}
+.pc-why{font-size:.78rem;color:var(--muted,#777);margin-top:4px;line-height:1.4}
+.pc-first{font-size:.8rem;margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--surf2);border:1px solid var(--border);line-height:1.4}
+.sortnote{font-size:.8rem;color:var(--muted,#777);margin:0 0 10px;line-height:1.45}
+.dym-row{font-size:.85rem;color:var(--muted,#777);margin:0 0 10px}.dym-row a{color:var(--accent,#6c8cff)}
+</style>
+<style>
+/* Phone fixes shared by all Sturch pages (loaded after each page's own styles). */
+@media(max-width:600px){
+  /* header: one row, never wraps (it used to push the avatar onto the page below) */
+  header.top{flex-wrap:nowrap!important;gap:6px!important;padding-left:12px!important;padding-right:12px!important;overflow:visible}
+  header.top .brand{font-size:1.12rem;gap:6px;min-width:0;flex:none}
+  header.top .brand svg{width:26px;height:24px}
+  header.top .seg{flex:none}
+  header.top .seg button{padding:0 9px!important;font-size:.76rem!important;min-height:30px!important}
+  header.top .icon-btn{width:38px;height:38px;flex:none}
+  header.top .me{flex:none}
+  header.top .avatar{width:36px;height:36px;flex:none}
+  header.top .gchip{flex:none;min-height:32px;padding:0 9px;font-size:.72rem}
+  /* account menu: always opens inside the screen, right-aligned */
+  .menu{right:0!important;left:auto!important;width:min(250px,calc(100vw - 24px));min-width:0!important}
+  .menu a{white-space:nowrap}
+  /* search results: "169,992 results · showing 10 · from 5 sources" in one wrapping line */
+  .stats-bar{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-start!important;text-align:left!important;gap:2px 8px!important;display:flex!important;grid-template-columns:none!important}
+  .stats-bar>*{display:inline!important}
+  .stats-bar .dot{display:inline!important}
+  .stats-bar .stat{padding:0!important;background:none!important;border:0!important}
+  /* open card: the "auto-generated" label sits above the reference, not beside it */
+  .card-foot{display:block!important}
+  .card-foot .ref-warn{display:inline-block;margin-bottom:6px;white-space:normal}
+  .card-foot .apa-text{display:block!important;width:100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-word;overflow-wrap:anywhere;font-size:.8rem}
+  /* answer finder: source paper uses the full width, buttons wrap underneath */
+  .source-card{flex-wrap:wrap!important}
+  .source-info{flex:1 1 100%!important;min-width:0}
+  .source-btns{flex:1 1 100%;flex-wrap:wrap}
+  /* paper reader */
+  .pagehead .pact.print{display:none}
+  .pagehead{flex-wrap:nowrap;gap:6px}
+  .pagehead h1{font-size:1.25rem}
+  .pactions{flex-wrap:nowrap;gap:6px}
+  .find-bar{gap:5px!important;padding:8px 12px!important}
+  .find-wrap{flex:1 1 auto;min-width:0}
+  .find-wrap input{font-size:.9rem;padding-right:8px}
+  .find-nav{display:flex;align-items:center;gap:4px;flex:none}
+  .nav-btn{width:34px!important;height:38px!important}
+  .find-count{min-width:36px!important;font-size:.7rem!important;text-align:center}
+  .find-bar .btn.sm{font-size:0!important;width:38px;min-width:38px;padding:0!important}
+  .find-bar .btn.sm::before{content:'\2715';font-size:.9rem}
+  .empty-state{padding:14px 8px 6px}
+  .empty-state h2{font-size:1.1rem}
+  .empty-state p{font-size:.86rem}
+  .empty-state .es-ic svg{width:44px;height:44px}
+}
+</style>
+<link rel="icon" href="/static/favicon.svg?v=2" type="image/svg+xml"/>
+<link rel="icon" href="/static/favicon-32.png?v=2" sizes="32x32" type="image/png"/>
+<link rel="icon" href="/static/favicon-192.png?v=2" sizes="192x192" type="image/png"/>
+<link rel="shortcut icon" href="/static/favicon.ico?v=2"/>
+<link rel="apple-touch-icon" href="/static/favicon-192.png?v=2"/>
+<meta name="robots" content="noindex, nofollow"/>
+</head>
+<body class="simple">
+<script>try{ if (localStorage.getItem('sturch_mode') === 'adv') { document.body.classList.remove('simple'); document.body.classList.add('adv'); } }catch(e){}</script>
+<div id="app">
+
+<!-- Header -->
+<header class="top">
+  <a href="/" class="brand" aria-label="Sturch home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 342" width="30" height="27" role="img" aria-label="Sturch"><defs><linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="338"><stop offset="0" stop-color="#3e92fc"/><stop offset="1" stop-color="#9357fc"/></linearGradient></defs><path fill="url(#hg)" fill-rule="evenodd" d="M29.48 61.71L29.48 8.32C29.48 5.6 34.93 4.71 36.72 4.56C45.18 3.88 53.73 3.82 62.19 4.54C95.77 7.36 129.77 16.99 158.68 34.65C148.44 47.42 138.58 51.55 129.94 68.82C115.88 96.9 129.21 132.49 157.8 145.67L204.03 166.98C211.02 170.2 217.74 176 222.88 181.65C227.19 186.39 230.6 191.62 233.15 197.5C243.31 220.85 233.98 245.25 217.53 262.89C211.61 269.24 204.61 274.46 198.98 281.1C195.16 285.61 192.9 290.84 189.65 295.61C183.87 288.91 178.45 282.05 171.76 276.18C145.47 253.11 108.67 243.37 74.17 244.78C59.79 245.36 42.79 246.92 30.15 254.41L84.48 263.55C113.81 268.49 153.59 281.05 175.97 301.08C181.53 306.06 185.11 312.39 190.08 317.74C194.28 311.18 198.75 305.24 204.67 300.11C227.72 280.16 268.88 266.94 298.79 262.39L348.54 254.83C348.92 254.77 349.3 254.71 349.68 254.65C346.44 251.84 341.75 250.64 337.64 249.4C317.76 243.34 296.54 243.24 276.5 248.6C269.52 250.46 263.12 254.6 256.32 256.35C260.27 246.34 264.74 237.01 266.72 226.29C273.42 189.99 255.38 153.27 222.01 136.85L175.86 114.14C170.48 111.49 165.25 106.34 161.95 101.41C149.94 83.46 159.19 66.9 174.25 54.84C206.47 29 258.3 12.17 298.83 6.4C311.87 4.54 325.05 3.65 338.21 4.28C340.73 4.4 350.3 4.45 350.3 8.5L350.3 61.83C357.39 61.1 368.72 56.67 373.99 63.08C374.26 63.41 375.45 64.88 375.45 65.22L375.4 122.15L375.4 273.12C375.4 276.41 370.96 281.24 367.71 281.59L309.11 287.88C281.07 290.89 250.9 298.62 225.92 311.82C213.91 318.16 198.4 336.89 190.1 337.04C180.24 337.21 173.05 325.68 166.21 320.08C161.84 316.49 156.92 313.54 151.89 310.98C125.04 297.33 93.34 290.34 63.51 287.14L11.88 281.59C8.95 281.27 4.43 276.45 4.43 273.47L4.43 65.55C4.43 56.25 24.53 61.54 29.18 61.71Z"/></svg><span>Sturch</span></a>
+  <div class="sp"></div>
+  <div class="seg" role="group" aria-label="Search mode">
+    <button type="button" id="mSimple" onclick="setMode(false)">Simple</button>
+    <button type="button" id="mAdv" onclick="setMode(true)">Advanced</button>
+  </div>
+  <input type="checkbox" id="modeSwitch" hidden onchange="setMode(this.checked)" aria-label="Advanced mode"/>
+  <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Switch light or dark" aria-label="Switch light or dark theme">🌙</button>
+  <div class="me">
+    <button class="avatar" id="meBtn" type="button" aria-label="Account menu" aria-haspopup="true" aria-expanded="false" onclick="toggleMeMenu(event)">S</button>
+    <div class="menu" id="meMenu" role="menu">
+      <div class="menu-who" id="userEmail">…</div>
+      <a href="/saved" role="menuitem">🔖 Saved papers</a>
+      <a href="/collections" role="menuitem">📚 Collections</a>
+      <a href="/history" role="menuitem">🕐 History</a>
+      <a href="#" class="adv-only" role="menuitem" onclick="showExportMenu();return false">↓ Export</a>
+      <a href="/guide" role="menuitem">📖 Guide</a>
+      <a href="/donate" role="menuitem">💙 Donate</a>
+      <hr/>
+      <a href="/logout" role="menuitem">↩ Log out</a>
+    </div>
+  </div>
+</header>
+
+<div class="pagehead"><a href="/" class="back" aria-label="Back to home">←</a><h1>Search Papers</h1></div>
+
+<!-- Notice -->
+<div class="notice adv-only" id="noticeBanner">
+  <span>⚠️</span>
+  <div><strong>Reference Notice:</strong> Results from OpenAlex, arXiv &amp; Crossref. References are <strong>auto-generated</strong>, so always verify them before you submit.</div>
+  <button class="notice-x" onclick="this.closest('.notice').remove()" aria-label="Close notice">✕</button>
+</div>
+
+<!-- Search -->
+<div class="search-section">
+  <div class="search-wrap">
+    <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="text" id="searchInput" placeholder="Search papers" autocomplete="off" aria-label="Search papers"/>
+    <button class="sbtn" id="searchBtn" onclick="mainBtn()" aria-label="Search">
+      <svg class="s-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span class="s-lbl">Search</span>
+    </button>
+  </div>
+  <div class="hint adv-only">Type your search and press Enter. Papers that contain every word come first; ones missing a word are shown after, marked “Missing”.</div>
+  <div class="hint adv-only">Tips: <b>"exact phrase"</b> · <b>a OR b</b> · <b>-word</b> to leave a word out · <b>author:Name</b> · <b>intitle:word</b></div>
+  <div class="tour adv-only" id="tourBubble" hidden>
+    <span aria-hidden="true">💡</span>
+    <div><b>New to Advanced mode?</b><br/><button type="button" class="s-link" onclick="openTour()">Take a quick tour</button></div>
+    <button type="button" class="tour-x" onclick="dismissTutorial()" aria-label="Close">✕</button>
+  </div>
+
+  <!-- Sources (Advanced) -->
+  <div class="fx-group adv-only src-block">
+    <span class="fx-label">Sources</span>
+    <div class="src-row" id="srcRow">
+      <span class="src-chip active" data-src="openalex"  onclick="toggleSource(this)" role="button" tabindex="0">OpenAlex</span>
+      <span class="src-chip active" data-src="crossref"  onclick="toggleSource(this)" role="button" tabindex="0">Crossref</span>
+      <span class="src-chip active" data-src="arxiv"     onclick="toggleSource(this)" role="button" tabindex="0">arXiv</span>
+    </div>
+  </div>
+
+  <!-- Simple filters -->
+  <div class="sbar simple-only" id="simpleBar">
+    <label>Date <select id="sSince" onchange="simpleChanged()"></select></label>
+    <label>Sort <select id="sSort" onchange="simpleChanged()"><option value="match">Best match</option><option value="cited">Most cited</option><option value="recent">Most recent</option></select></label>
+    <label class="s-chk"><input type="checkbox" id="sOA" onchange="simpleChanged()" checked/> <span>Free to read only</span></label>
+    <label class="s-chk"><input type="checkbox" id="sRecent" onchange="simpleChanged()"/> <span>Prefer newer papers</span></label>
+    <label class="s-chk"><input type="checkbox" id="sFull" onchange="simpleChanged()"/> <span>Search inside papers (slower)</span></label>
+    <label class="s-chk"><input type="checkbox" id="sSmart" onchange="simpleChanged()"/> <span>Smart search (finds papers by meaning)</span></label>
+    <label>Type <select id="sKind" onchange="setKind(this.value)"><option value="">All papers</option><option value="journal">Journal articles only (no preprints)</option><option value="review">Review articles only</option></select></label>
+    <label class="s-chk"><input type="checkbox" id="sPH" onchange="simpleChanged()"/> <span>Philippines research</span></label>
+  </div>
+  <div class="simple-more simple-only">Need more control? <a href="#" onclick="document.getElementById('modeSwitch').click();return false">Switch to Advanced mode</a></div>
+
+  <!-- Quick topic suggestions -->
+  <div class="suggest-wrap" id="suggestWrap">
+    <span class="suggest-label">Try:</span>
+    <span class="suggest-chip" onclick="quickSearch('photosynthesis')">photosynthesis</span>
+    <span class="suggest-chip" onclick="quickSearch('climate change')">climate change</span>
+    <span class="suggest-chip" onclick="quickSearch('DNA replication')">DNA replication</span>
+    <span class="suggest-chip" onclick="quickSearch('artificial intelligence')">artificial intelligence</span>
+    <span class="suggest-chip" onclick="quickSearch('renewable energy')">renewable energy</span>
+    <span class="suggest-chip" onclick="quickSearch('biodiversity conservation')">biodiversity conservation</span>
+    <span class="suggest-chip" onclick="quickSearch('water pollution')">water pollution</span>
+    <span class="suggest-chip" onclick="quickSearch('machine learning')">machine learning</span>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- Filters (Advanced): sidebar on wide screens, collapsible panel on phones -->
+  <aside class="side adv-only">
+    <div class="fx" id="fx">
+      <button type="button" class="fx-head" id="fxHead" onclick="toggleFilters()" aria-expanded="false" aria-controls="fxPanel">
+        <span>⚙ Filters</span>
+        <span class="fx-count" id="fxCount" data-n="0">0</span>
+        <span class="fx-sum" id="fxSum">All years · All sources</span>
+        <span class="fx-caret">▾</span>
+      </button>
+      <div class="fx-panel" id="fxPanel">
+        <div class="fx-grid">
+          <div class="fx-field wide"><label for="fieldBy">Search in</label>
+            <select id="fieldBy" class="filter-input" onchange="onSortChange()">
+              <option value="both">Title or abstract</option>
+              <option value="title">Title only</option>
+              <option value="abstract">Abstract only</option>
+              <option value="fulltext">Inside the paper (full text)</option>
+            </select></div>
+          <div class="fx-field"><label for="yearFrom">From year</label>
+            <input type="number" id="yearFrom" class="filter-input" placeholder="Any" min="1800" max="2026" inputmode="numeric" onchange="onSortChange()"/></div>
+          <div class="fx-field"><label for="yearTo">To year</label>
+            <input type="number" id="yearTo" class="filter-input" placeholder="Any" min="1800" max="2026" inputmode="numeric" onchange="onSortChange()"/></div>
+          <div class="fx-field wide"><label for="sortBy">Sort by</label>
+            <select id="sortBy" class="filter-input" onchange="onSortChange()">
+              <option value="match">Best match</option>
+              <option value="cited">Most cited</option>
+              <option value="recent">Most recent</option>
+            </select></div>
+        </div>
+        <div class="fx-grid" style="margin-bottom:8px"><div class="fx-field wide"><label for="kindBy">Type of paper</label>
+          <select id="kindBy" class="filter-input" onchange="setKind(this.value)">
+            <option value="">All papers</option>
+            <option value="journal">Published journal articles only (no preprints)</option>
+            <option value="review">Review articles only</option>
+          </select></div></div>
+        <div class="fx-oa active" id="oaToggle" onclick="toggleOA()" role="switch" aria-checked="true" tabindex="0" title="Open Access only">
+          <span>🔓 Open access only<small>Papers you can read in full, free</small></span><span class="sw"></span>
+        </div>
+        <div class="fx-oa" id="recentToggle" onclick="toggleRecent()" role="switch" aria-checked="false" tabindex="0" title="Prefer newer papers">
+          <span>🆕 Prefer newer papers<small>Gives recent years a boost in Best match</small></span><span class="sw"></span>
+        </div>
+        <div class="fx-oa" id="smartToggle" onclick="toggleSmart()" role="switch" aria-checked="false" tabindex="0" title="Smart search">
+          <span>✨ Smart search<small>Also finds papers by meaning, not only by words</small></span><span class="sw"></span>
+        </div>
+        <div class="fx-oa" id="phToggle" onclick="togglePH()" role="switch" aria-checked="false" tabindex="0" title="Philippines-related research">
+          <span>🇵🇭 Philippines research<small>Authors at Philippine institutions, or the Philippines in the title or abstract</small></span><span class="sw"></span>
+        </div>
+        <div class="fx-foot">
+          <button type="button" class="fx-reset" onclick="resetFilters()">↺ Reset filters</button>
+          <button type="button" class="sbtn-wide" onclick="runAdv()">Search</button>
+        </div>
+      </div>
+    </div>
+    <div class="hist" id="histBox">
+      <div class="hist-head">
+        <button type="button" class="hist-title" id="histHead" onclick="histToggle()" aria-expanded="false">🕐 History <span class="hist-caret">▾</span></button>
+        <button type="button" class="hist-clear" id="histClear" onclick="histClearAll()" hidden>Clear</button>
+      </div>
+      <div class="hist-body"><div id="histList"><p class="hist-empty">Loading…</p></div><a class="hist-all" href="/history">View all →</a></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- Stats line -->
+    <div class="stats-bar adv-only hidden" id="statsBar">
+      <span><strong id="s_total">—</strong> results</span><span class="dot">·</span>
+      <span>showing <strong id="s_shown">—</strong></span><span class="dot">·</span>
+      <span>from <strong id="s_sources">3</strong> sources</span>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar hidden" id="toolbar">
+      <span class="count" id="toolbarCount"></span>
+      <span class="cite-counter adv-only" id="citeCounter">📋 0 copied</span>
+      <button class="btn sm adv-only" onclick="expandAll()">Expand all</button>
+      <button class="btn sm adv-only" onclick="collapseAll()">Collapse all</button>
+      <button class="btn sm adv-only" onclick="copyAllAPA()">📋 Copy all APA</button>
+    </div>
+
+    <!-- Results -->
+    <div class="sortnote hidden" id="sortNote"></div>
+    <div id="dym"></div>
+    <div id="results">
+      <div class="state">
+        <div class="big">🔬</div>
+        <h3>Search for research papers</h3>
+        <p style="margin-top:6px;font-size:.88rem">Type your topic above and press Search</p>
+      </div>
+    </div>
+
+    <!-- Load More -->
+    <div class="load-more-bar hidden" id="loadMoreBar">
+      <button class="btn primary" id="showMoreBtn" onclick="showNextTen()">Show next 10</button>
+      <button class="btn" id="loadMoreBtn" onclick="loadMorePapers()" style="display:none">Load more papers</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <nav aria-label="Footer"><a href="/donate">Support Sturch</a><a href="/guide">Guide</a><a href="/#faq">FAQ</a><a href="/#disclaimer">Disclaimer</a></nav>
+  <span>© <span id="yr">2026</span> Sturch. All rights reserved.</span>
+</footer>
+
+</div><!-- /#app -->
+
+<div id="toast"></div>
+
+<!-- Main Modal -->
+<div class="overlay hidden" id="modalOverlay" onclick="closeModalBg(event)">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Tutorial -->
+<div class="tutorial-overlay hidden" id="tutorialOverlay">
+  <div class="tutorial-box">
+    <h2>👋 Welcome to Sturch!</h2>
+    <p class="sub">Quick guide — takes 30 seconds to read.</p>
+    <div class="t-step">
+      <div class="icon">💎</div>
+      <div class="txt">
+        <strong>Sturch is completely free</strong>
+        <span>Search millions of papers across 3 databases. Load more anytime. All free.</span>
+      </div>
+    </div>
+    <div class="t-step">
+      <div class="icon">🔍</div>
+      <div class="txt">
+        <strong>How to search</strong>
+        <span>Type your search and press Enter. Papers missing some of your words are shown after the full matches, with the missing words crossed out.</span>
+      </div>
+    </div>
+    <div class="t-step">
+      <div class="icon">📄</div>
+      <div class="txt">
+        <strong>Load more papers</strong>
+        <span>After results appear, tap "Load More" to get more papers on the same topic — completely free.</span>
+      </div>
+    </div>
+    <div class="t-step">
+      <div class="icon">🔖</div>
+      <div class="txt">
+        <strong>Save & organize papers</strong>
+        <span>Bookmark papers you like. Use Collections (📚) to group papers by subject or project.</span>
+      </div>
+    </div>
+    <div class="t-step">
+      <div class="icon">⚠️</div>
+      <div class="txt">
+        <strong>Always verify references</strong>
+        <span>APA/MLA are auto-generated and may have missing volume/page info. Double-check before submitting.</span>
+      </div>
+    </div>
+    <button class="btn primary" style="width:100%;justify-content:center;margin-top:10px;padding:11px" onclick="dismissTutorial()">Got it, start searching</button>
+    <p style="text-align:center;font-size:.72rem;color:var(--muted);margin-top:8px">Open the account menu (top right) for history, saved papers and collections</p>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   Sturch v2.0 — Main Dashboard
+   Features: Points · Bookmarks · Collections
+   History · Load More · Tutorial · OA Filter
+   Sort · Topic Suggestions · Citation Counter
+═══════════════════════════════════════════════ */
+
+let currentResults = [];
+let currentPage    = 1;
+let currentQuery   = '';
+let totalResults   = 0;
+let bookmarkMap    = {};  // paperId → bookmark UUID
+let citeCopiedCount = 0;
+let oaOnly         = true;    // Open access only starts ON (turn it off in the filters)
+let preferRecent   = false;
+let smartOn        = false;
+let phOnly = false, kindSel = '', lastSmartAuto = false, lastSrcNotes = [];
+let lastSmart = '', lastSmartHits = 0;
+let hlTerms        = [];
+let lastSuggest    = '';
+let lastOps        = [];
+let lastNote       = '';
+let rawResults     = [];   // everything the server returned (unfiltered view source)
+let lastYf = null, lastYt = null, lastSources = [];
+function selectedSources() {
+  const on = [...document.querySelectorAll('.src-chip.active')].map(c => c.dataset.src);
+  return on.length === 3 ? [] : on;   // empty = all (server default)
+}
+function toggleSource(el) {
+  const active = document.querySelectorAll('.src-chip.active');
+  if (el.classList.contains('active') && active.length === 1) { toast('⚠️ Keep at least one source on'); return; }
+  el.classList.toggle('active'); fxSummary();
+  if (currentQuery) doSearch();   // re-run with the new source selection
+}
+function filterQS() {
+  const yf = document.getElementById('yearFrom').value.trim();
+  const yt = document.getElementById('yearTo').value.trim();
+  const sort = document.getElementById('sortBy').value;
+  const src = selectedSources();
+  const field = isSimple() ? (document.getElementById('sFull').checked ? 'fulltext' : 'both') : document.getElementById('fieldBy').value;   // Simple: titles + abstracts, or inside the paper when ticked
+  let qs = '';
+  if (yf) qs += `&year_from=${yf}`;
+  if (yt) qs += `&year_to=${yt}`;
+  if (oaOnly) qs += '&oa=1';
+  if (preferRecent) qs += '&recent=1';
+  if (smartOn) qs += '&smart=1';
+  if (phOnly) qs += '&ph=1';
+  if (kindSel) qs += '&kind=' + kindSel;
+  if (sort) qs += `&sort=${sort}`;
+  if (field && field !== 'both') qs += `&field=${field}`;
+  if (src.length) qs += `&sources=${src.join(',')}`;
+  return qs;
+}
+// Re-filter + re-sort what we already have (no new request)
+function applyView() {
+  if (!rawResults.length) return;
+  let r = rawResults.slice();
+  if (oaOnly) r = r.filter(p => p.is_oa);
+  if (lastYf) r = r.filter(p => p.year && +p.year >= +lastYf);
+  if (lastYt) r = r.filter(p => p.year && +p.year <= +lastYt);
+  const sort = document.getElementById('sortBy').value;
+  const dkey = p => p.date || (p.year ? String(p.year).padStart(4,'0') + '-00-00' : '');
+  if (sort === 'recent') r.sort((a,b) => dkey(b).localeCompare(dkey(a)) || (b.citations||0)-(a.citations||0));
+  else if (sort === 'match') r.sort((a,b) => (b.score||0)-(a.score||0) || (b.citations||0)-(a.citations||0));
+  else                   r.sort((a,b) => (b.citations||0)-(a.citations||0));
+  const part = p => (p.missing && p.missing.length) ? 1 : 0;
+  r = r.map((p,i)=>[p,i]).sort((a,b)=>part(a[0])-part(b[0])||a[1]-b[1]).map(x=>x[0]);   // full matches first
+  currentResults = r;
+  if (!r.length) {
+    document.getElementById('results').innerHTML = '<div class="state"><div class="big">🔍</div><h3>No results match these filters</h3></div>';
+    return;
+  }
+  renderResults({results: r, total: totalResults, sources_used: lastSources});
+}
+let displayedCount = 0;   // how many results currently shown on screen
+const DISPLAY_PER_PAGE = 10; // show 10 at a time
+
+// ── Theme Toggle ───────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  paintTheme();
+  try { localStorage.setItem('sturch_theme', isDark ? 'light' : 'dark'); } catch (e) {}
+}
+function paintTheme() {
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+}
+document.addEventListener('DOMContentLoaded', paintTheme);
+function toggleMeMenu(e) {
+  if (e) e.stopPropagation();
+  const m = document.getElementById('meMenu'), btn = document.getElementById('meBtn');
+  const o = m.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o));
+}
+document.addEventListener('click', () => { const m = document.getElementById('meMenu'); if (m) { m.classList.remove('open'); document.getElementById('meBtn').setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('meMenu'); if (m) m.classList.remove('open'); } });
+try { document.getElementById('yr').textContent = new Date().getFullYear(); } catch (e) {}
+
+// The big round button and the Advanced panel button both just search the box
+function mainBtn() { doSearch(); }
+function syncMainBtn() {}
+function runAdv() { doSearch(); }
+
+// ── Simple / Advanced mode ─────────────────────
+// Simple (default): one search box and three filters. Advanced: the full page (tags, sources, field, every filter).
+function isSimple() { return !document.body.classList.contains('adv'); }
+function buildSinceOptions(extraFrom) {
+  const y = new Date().getFullYear(), sel = document.getElementById('sSince');
+  const opts = [['', 'Any time'], [String(y), 'Since ' + y], [String(y - 1), 'Since ' + (y - 1)], [String(y - 4), 'Since ' + (y - 4)], [String(y - 9), 'Since ' + (y - 9)]];
+  if (extraFrom && !opts.some(o => o[0] === String(extraFrom))) opts.push([String(extraFrom), 'Since ' + extraFrom]);
+  sel.innerHTML = opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('');
+}
+function syncSimpleFromFilters() {
+  const yf = document.getElementById('yearFrom').value.trim();
+  buildSinceOptions(yf);
+  document.getElementById('sSince').value = yf;
+  document.getElementById('sSort').value = document.getElementById('sortBy').value || 'match';
+  document.getElementById('sOA').checked = oaOnly;
+  document.getElementById('sRecent').checked = preferRecent;
+  document.getElementById('sSmart').checked = smartOn;
+  document.getElementById('sPH').checked = phOnly;
+  document.getElementById('sKind').value = kindSel;
+  document.getElementById('sFull').checked = document.getElementById('fieldBy').value === 'fulltext';
+}
+function simpleChanged() {                         // the three simple filters write into the same fields the Advanced panel uses
+  document.getElementById('yearFrom').value = document.getElementById('sSince').value;
+  document.getElementById('yearTo').value = '';
+  document.getElementById('sortBy').value = document.getElementById('sSort').value;
+  oaOnly = document.getElementById('sOA').checked;
+  preferRecent = document.getElementById('sRecent').checked;
+  smartOn = document.getElementById('sSmart').checked;
+  phOnly = document.getElementById('sPH').checked;
+  const fb = document.getElementById('fieldBy');
+  if (document.getElementById('sFull').checked) fb.value = 'fulltext'; else if (fb.value === 'fulltext') fb.value = 'both';
+  if (preferRecent && document.getElementById('sortBy').value === 'cited') { document.getElementById('sortBy').value = 'match'; document.getElementById('sSort').value = 'match'; }
+  paintToggles();
+  fxSummary();
+  if (currentQuery) doSearch(); else applyView();
+}
+function rerenderCards() {
+  if (!currentResults.length || !document.querySelector('#results .card')) return;
+  const shown = displayedCount;
+  const c = document.getElementById('results');
+  c.innerHTML = currentResults.slice(0, shown).map((item, i) => buildCard(item, i)).join('');
+  document.getElementById('toolbarCount').innerHTML = countHtml(currentResults.length, shown, lastSources);
+}
+function setMode(adv, init) {
+  const input = document.getElementById('searchInput');
+  document.body.classList.toggle('adv', !!adv);
+  document.body.classList.toggle('simple', !adv);
+  document.getElementById('modeSwitch').checked = !!adv;
+  setTimeout(syncMainBtn, 0);
+  document.getElementById('mSimple').classList.toggle('on', !adv);
+  document.getElementById('mAdv').classList.toggle('on', !!adv);
+  document.getElementById('mSimple').setAttribute('aria-pressed', String(!adv));
+  document.getElementById('mAdv').setAttribute('aria-pressed', String(!!adv));
+  try { localStorage.setItem('sturch_mode', adv ? 'adv' : 'simple'); } catch (e) {}
+  let cleared = false;
+  if (adv) {
+    input.placeholder = 'Search papers or topics…';
+    if (!init) checkTutorial();
+  } else {
+    // Simple mode has no sources / end year / field options, so they go back to their defaults
+    cleared = !!document.getElementById('yearTo').value.trim() || document.getElementById('fieldBy').value !== 'both' || document.querySelectorAll('.src-chip.active').length < 3;
+    document.getElementById('yearTo').value = '';
+    document.getElementById('fieldBy').value = 'both';
+    document.querySelectorAll('.src-chip').forEach(c => c.classList.add('active'));
+    fxSummary();
+    syncSimpleFromFilters();
+    input.placeholder = 'Search papers';
+    if (searchTags.length) input.value = searchTags.join(' ');
+  }
+  if (!init) {
+    if (cleared) toast('Simple mode: extra filters were reset');
+    if (cleared && currentQuery) { doSearch(); return; }
+    rerenderCards();
+  }
+}
+
+// ── Init ──────────────────────────────────────
+// Handle quick access panel from home
+window.addEventListener('load', () => {
+  const panel = sessionStorage.getItem('sturch_open_panel');
+  if (panel) {
+    sessionStorage.removeItem('sturch_open_panel');
+    setTimeout(() => {
+      if (panel === 'saved') openSaved();
+      else if (panel === 'collections') openCollections();
+      else if (panel === 'history') openHistory();
+    }, 500);
+  }
+
+
+  loadUserInfo();
+  loadBookmarkState();
+  setMode(!isSimple(), true);                           // apply the saved mode before anything is drawn
+  if (!applyRerunFromURL()) restoreLastSearch();
+  fxSummary();
+  syncSimpleFromFilters();
+  if (window.innerWidth >= 900) toggleFilters(true);   // roomy screens: the filters sit open in the sidebar
+  if (!isSimple()) checkTutorial();                     // the guide explains tags and sources: only shown in Advanced mode
+});
+
+// ── Tutorial ──────────────────────────────────
+function checkTutorial() {                           // a small bubble, not a pop-up that blocks the page
+  let seen = false; try { seen = !!localStorage.getItem('sturch_tutorial_v2'); } catch (e) {}
+  document.getElementById('tourBubble').hidden = seen;
+}
+function openTour() { document.getElementById('tutorialOverlay').classList.remove('hidden'); }
+function dismissTutorial() {
+  try { localStorage.setItem('sturch_tutorial_v2', '1'); } catch (e) {}
+  document.getElementById('tutorialOverlay').classList.add('hidden');
+  document.getElementById('tourBubble').hidden = true;
+}
+
+// ── OA Toggle ─────────────────────────────────
+function paintToggles() {                          // keep every switch / checkbox showing the same state
+  [['oaToggle', oaOnly], ['recentToggle', preferRecent], ['smartToggle', smartOn], ['phToggle', phOnly]].forEach(([id, on]) => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.toggle('active', on); el.setAttribute('aria-checked', String(on)); }
+  });
+  const a = document.getElementById('sOA'), b = document.getElementById('sRecent');
+  if (a) a.checked = oaOnly;
+  if (b) b.checked = preferRecent;
+  const sm = document.getElementById('sSmart'); if (sm) sm.checked = smartOn;
+  const sp = document.getElementById('sPH'); if (sp) sp.checked = phOnly;
+  ['kindBy', 'sKind'].forEach(id => { const el = document.getElementById(id); if (el) el.value = kindSel; });
+}
+function toggleOA() {
+  oaOnly = !oaOnly;
+  paintToggles(); fxSummary();
+  toast(oaOnly ? '🔓 Open Access only ON' : '🔓 Open Access filter OFF');
+  if (currentQuery) doSearch(); else applyView();   // re-fetch so the result pool matches
+}
+function toggleRecent() {
+  preferRecent = !preferRecent;
+  if (preferRecent && document.getElementById('sortBy').value === 'cited') {   // the boost only works in Best match
+    document.getElementById('sortBy').value = 'match'; document.getElementById('sSort').value = 'match';
+  }
+  paintToggles(); fxSummary();
+  toast(preferRecent ? '🆕 Preferring newer papers' : 'Newer-paper boost OFF');
+  if (currentQuery) doSearch(); else applyView();
+}
+function toggleSmart() {
+  smartOn = !smartOn;
+  paintToggles(); fxSummary();
+  toast(smartOn ? '✨ Smart search ON' : 'Smart search OFF');
+  if (currentQuery) doSearch(); else applyView();
+}
+function togglePH() {
+  phOnly = !phOnly;
+  paintToggles(); fxSummary();
+  toast(phOnly ? '🇵🇭 Philippines research only' : 'Philippines filter OFF');
+  if (currentQuery) doSearch(); else applyView();
+}
+function setKind(v) {
+  kindSel = (v === 'review' || v === 'journal') ? v : '';
+  paintToggles(); fxSummary();
+  if (currentQuery) doSearch(); else applyView();
+}
+document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('phToggle'); if (s) s.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePH(); } }); });
+document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('smartToggle'); if (s) s.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleSmart(); } }); });
+document.addEventListener('DOMContentLoaded', () => { const r = document.getElementById('recentToggle'); if (r) r.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleRecent(); } }); });
+
+// Highlight the words you searched for (and any synonym that matched)
+function hlt(text) {
+  const s = String(text || '');
+  const STOP = ['the','and','of','on','in','at','to','for','from','by','with','vs','versus','a','an','or','as','is','are','via'];
+  const terms = (hlTerms || []).map(t => String(t).toLowerCase()).filter(t => t.length > 1 && !STOP.includes(t));
+  if (!terms.length) return esc(s);
+  return s.split(/([A-Za-z0-9\u00C0-\u024F]+)/).map((chunk, i) => {
+    if (i % 2 === 0) return esc(chunk);
+    const w = chunk.toLowerCase();
+    const hit = terms.some(t => w === t || (t.length >= 3 && w.startsWith(t)) || (w.length >= 4 && t.startsWith(w) && t.length - w.length <= 2));
+    return hit ? '<mark class="hl">' + esc(chunk) + '</mark>' : esc(chunk);
+  }).join('');
+}
+// "Did you mean ...?" and the open-access hint, shown above the results
+function showDym() {
+  const box = document.getElementById('dym'); if (!box) return;
+  let h = '';
+  if (lastOps.length) h += '<div class="dym-row">Using: ' + lastOps.map(esc).join(' · ') + '</div>';
+  if (lastNote) h += '<div class="dym-row">' + esc(lastNote) + '</div>';
+  (lastSrcNotes || []).forEach(n => { h += '<div class="dym-row">⚠️ ' + esc(n) + '</div>'; });
+  if (smartOn) {
+    const sm = {unavailable: 'Smart search is not available right now, so these are normal results.', limit: 'Smart search reached its free limit for today, so these are normal results.', error: 'Smart search could not be reached, so these are normal results.', fulltext: 'Smart search does not work together with Search inside papers.', none: 'Smart search found nothing extra for this search.'};
+    const msg = sm[lastSmart] || (lastSmart === 'ok' ? (lastSmartHits ? 'Smart search helped rank ' + lastSmartHits + ' papers (marked Also matched: similar meaning, when found by meaning only).' : 'Smart search found the same papers as the normal search.') : '');
+    if (msg) h += '<div class="dym-row">✨ ' + esc(msg) + '</div>';
+  }
+  if (lastSuggest) h += `<div class="dym-row">Did you mean <a href="#" onclick="useSuggestion(event)"><b>${esc(lastSuggest)}</b></a>?</div>`;
+  if (oaOnly && rawResults.length < 8) h += '<div class="dym-row">Showing open-access papers only. <a href="#" onclick="toggleOA();return false">Show all papers</a></div>';
+  box.innerHTML = h;
+}
+function useSuggestion(e) {
+  if (e) e.preventDefault();
+  document.getElementById('searchInput').value = lastSuggest;
+  doSearch();
+}
+// ── Filters panel: open/close, summary line, reset ──
+function toggleFilters(force) {
+  const box = document.getElementById('fx');
+  const open = typeof force === 'boolean' ? force : !box.classList.contains('open');
+  box.classList.toggle('open', open);
+  document.getElementById('fxHead').setAttribute('aria-expanded', String(open));
+}
+function fxSummary() {
+  const yf = document.getElementById('yearFrom').value.trim(), yt = document.getElementById('yearTo').value.trim();
+  const on = [...document.querySelectorAll('.src-chip.active')].length;
+  const parts = [];
+  if (yf && yt) parts.push(yf + '–' + yt); else if (yf) parts.push('from ' + yf); else if (yt) parts.push('until ' + yt);
+  if (oaOnly) parts.push('Open access');
+  if (on < 3) parts.push(on + ' source' + (on === 1 ? '' : 's'));
+  if (document.getElementById('sortBy').value === 'recent') parts.push('Most recent');
+  if (preferRecent) parts.push('Prefer newer');
+  if (smartOn) parts.push('Smart search');
+  if (phOnly) parts.push('Philippines');
+  if (kindSel === 'review') parts.push('Reviews only'); else if (kindSel === 'journal') parts.push('Journal articles');
+  const f = document.getElementById('fieldBy').value;
+  if (f === 'title') parts.push('Title only'); else if (f === 'abstract') parts.push('Abstract only');
+  document.getElementById('fxCount').textContent = parts.length;
+  document.getElementById('fxCount').dataset.n = parts.length;
+  document.getElementById('fxSum').textContent = parts.length ? parts.join(' · ') : 'All years · All sources';
+}
+function resetFilters() {
+  document.getElementById('yearFrom').value = '';
+  document.getElementById('yearTo').value = '';
+  document.getElementById('sortBy').value = 'match';
+  document.getElementById('fieldBy').value = 'both';
+  document.querySelectorAll('.src-chip').forEach(c => c.classList.add('active'));
+  oaOnly = true; preferRecent = false; smartOn = false; phOnly = false; kindSel = '';               // the defaults
+  paintToggles();
+  fxSummary();
+  toast('Filters reset');
+  if (currentQuery) doSearch();
+}
+document.getElementById('fxPanel').addEventListener('input',  () => setTimeout(fxSummary, 0));
+document.getElementById('fxPanel').addEventListener('change', () => setTimeout(fxSummary, 0));
+document.getElementById('fxPanel').addEventListener('click',  () => setTimeout(fxSummary, 0));
+document.getElementById('oaToggle').addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleOA(); } });
+
+function onSortChange() {
+  fxSummary();
+  if (currentQuery) doSearch(); else applyView();
+}
+
+// ── Quick topic search ─────────────────────────
+function quickSearch(topic) {
+  searchTags = [topic];
+  document.getElementById('searchInput').value = '';
+  renderTags();
+  if (isSimple()) document.getElementById('searchInput').value = topic;
+  document.getElementById('suggestWrap').classList.add('hidden');
+  doSearch();
+}
+
+// ── Restore last search ────────────────────────
+function restoreLastSearch() {
+  const saved = sessionStorage.getItem('sturch_last_results');
+  const query = sessionStorage.getItem('sturch_last_query');
+  if (!saved || !query) return;
+  try {
+    const data = JSON.parse(saved);
+    if (!data.results || !data.results.length) return;
+    const savedTags = sessionStorage.getItem('sturch_last_tags');
+    searchTags = savedTags ? JSON.parse(savedTags) : [query];
+    renderTags();
+    const yf = sessionStorage.getItem('sturch_last_yearFrom');
+    const yt = sessionStorage.getItem('sturch_last_yearTo');
+    if (yf) document.getElementById('yearFrom').value = yf;
+    if (yt) document.getElementById('yearTo').value   = yt;
+    rawResults     = data.results;
+    currentResults = data.results;
+    totalResults   = data.total || 0;
+    currentQuery   = query;
+    lastYf = yf; lastYt = yt; lastSources = data.sources_used || [];
+    hlTerms = data.highlight || []; lastSuggest = data.did_you_mean || ''; lastOps = data.operators || []; lastNote = data.operators_note || ''; if ((data.page || 1) === 1) { lastSmart = data.smart_state || ''; lastSmartHits = data.smart_hits || 0; lastSmartAuto = !!data.smart_auto; } lastSrcNotes = data.source_notes || [];
+    renderResults(data);
+    showDym();
+    toast('📋 Results restored');
+  } catch(e) { sessionStorage.removeItem('sturch_last_results'); }
+}
+
+// ── Re-run a search coming from the History page ──
+function applyRerunFromURL() {
+  const p    = new URLSearchParams(location.search);
+  const tags = p.getAll('tag').map(t => t.trim().toLowerCase()).filter(Boolean).slice(0, 10);
+  if (!tags.length) return false;
+  if (p.get('yt') || p.get('src') || p.get('field') === 'abstract') setMode(true, true);   // that search used Advanced options
+  searchTags = [...new Set(tags)]; renderTags();
+  document.getElementById('yearFrom').value = p.get('yf') || '';
+  document.getElementById('yearTo').value   = p.get('yt') || '';
+  oaOnly = p.get('oa') === '1';
+  phOnly = p.get('ph') === '1';
+  kindSel = ['review', 'journal'].includes(p.get('kind')) ? p.get('kind') : '';
+  paintToggles();
+  if (['match','cited','recent'].includes(p.get('sort')))        document.getElementById('sortBy').value  = p.get('sort');
+  if (['both','title','abstract','fulltext'].includes(p.get('field'))) document.getElementById('fieldBy').value = p.get('field');
+  const src = (p.get('src') || '').split(',').filter(Boolean);
+  if (src.length) document.querySelectorAll('.src-chip').forEach(c => c.classList.toggle('active', src.includes(c.dataset.src)));
+  fxSummary();
+  history.replaceState(null, '', '/search');   // so a refresh doesn't repeat the search
+  doSearch();
+  return true;
+}
+
+// ── Search box (traditional) ───────────────────
+// searchTags keeps the last query as a one-item list so history / saved results still work
+let searchTags = [];
+function renderTags() {
+  if (searchTags.length) document.getElementById('searchInput').value = searchTags.join(' ');
+  const w = document.getElementById('tagsWrap'); if (w) w.innerHTML = '';
+}
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (document.getElementById('searchInput').value.trim()) doSearch(); else toast('⚠️ Type something to search for');
+  }
+});
+
+// ── Load User Info ─────────────────────────────
+async function loadUserInfo() {
+  try {
+    const resp = await fetch('/api/me');
+    if (!resp.ok) { window.location.href = '/login'; return; }
+    const user = await resp.json();
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('meBtn').textContent = (user.email || 'S').trim().charAt(0).toUpperCase();
+  } catch(e) {}
+}
+
+// ── Bookmark State ─────────────────────────────
+async function loadBookmarkState() {
+  try {
+    const resp = await fetch('/api/bookmarks');
+    if (!resp.ok) return;
+    const bms = await resp.json();
+    bookmarkMap = {};
+    bms.forEach(b => { bookmarkMap[b.paper_id] = b.id; });
+  } catch(e) {}
+}
+function getPaperId(item) {
+  return (item.openalex_id || item.doi || (item.title||'').slice(0,60)).trim();
+}
+
+// ── Search ─────────────────────────────────────
+async function doSearch(page = 1) {
+  const inputVal = document.getElementById('searchInput').value.trim();
+  if (inputVal) searchTags = [inputVal.toLowerCase()];       // the box is the whole query
+  const query = searchTags.join(' ');
+  if (!query) { toast('⚠️ Type something to search for'); return; }
+
+  currentQuery = query;
+  currentPage  = page;
+  document.getElementById('suggestWrap').classList.add('hidden');
+
+  // Disable search button
+  const searchBtn = document.getElementById('searchBtn');
+  if (searchBtn) { searchBtn.disabled = true; searchBtn.classList.add('busy'); }
+
+  showLoading();
+
+  try {
+    const yf   = document.getElementById('yearFrom').value.trim();
+    const yt   = document.getElementById('yearTo').value.trim();
+    let url = `/api/search?q=${encodeURIComponent(query)}&page=${page}` + filterQS();
+
+    const resp = await fetch(url);
+    const data = await resp.json().catch(() => ({}));
+
+    if (!resp.ok) { showError(data.error || (resp.status === 429 ? 'Too many searches too fast. Wait a minute and try again.' : resp.status >= 500 ? 'Sturch had a problem on its side (error ' + resp.status + '). Try again in a moment.' : 'Search failed (error ' + resp.status + ').')); return; }
+
+    rawResults     = data.results || [];
+    totalResults   = data.total   || 0;
+    lastYf = yf; lastYt = yt; lastSources = data.sources_used || [];
+    displayedCount = 0;
+    currentResults = rawResults.slice();
+    hlTerms = data.highlight || []; lastSuggest = data.did_you_mean || ''; lastOps = data.operators || []; lastNote = data.operators_note || ''; if ((data.page || 1) === 1) { lastSmart = data.smart_state || ''; lastSmartHits = data.smart_hits || 0; lastSmartAuto = !!data.smart_auto; } lastSrcNotes = data.source_notes || [];
+    showDym();
+
+    if (!currentResults.length) {
+      document.getElementById('results').innerHTML = `<div class="state"><div class="big">🔍</div><h3>No results found</h3><p style="margin-top:6px;font-size:.83rem">${lastSrcNotes.length ? 'Some sources had trouble (see the note above). Wait a moment and search again.' : 'Try different keywords or remove the OA filter'}</p></div>`;
+      ['statsBar','toolbar','loadMoreBar','sortNote'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      return;
+    }
+
+    sessionStorage.setItem('sturch_last_results', JSON.stringify(data));
+    sessionStorage.setItem('sturch_last_query', query);
+    sessionStorage.setItem('sturch_last_tags', JSON.stringify(searchTags));
+    sessionStorage.setItem('sturch_last_yearFrom', yf);
+    sessionStorage.setItem('sturch_last_yearTo', yt);
+
+    applyView();
+    loadUserInfo();
+  } catch(e) { console.error(e); showError(navigator.onLine === false ? 'You are offline. Check your internet and try again.' : (e && e.name === 'TypeError' && /fetch|network|load failed/i.test(e.message || '')) ? 'Could not reach Sturch. Check your internet and try again.' : 'Something went wrong while showing the results. Please try again.'); }
+  finally {
+    // Re-enable search button
+    if (searchBtn) { searchBtn.disabled = false; searchBtn.classList.remove('busy'); }
+  }
+}
+
+// ── Load More Papers from API ──────────
+async function loadMorePapers() {
+  if (!currentQuery) return;
+  const btn = document.getElementById('loadMoreBtn');
+  btn.textContent = 'Loading…'; btn.disabled = true;
+  try {
+    let url  = `/api/load-more?q=${encodeURIComponent(currentQuery)}&page=${currentPage + 1}`;
+    url += `&year_from=${lastYf||''}&year_to=${lastYt||''}` + filterQS().replace(/&year_(from|to)=[^&]*/g, '');
+
+    const resp = await fetch(url);
+    const data = await resp.json();
+    if (!resp.ok) { toast('⚠️ ' + (data.error || 'Could not load more')); return; }
+
+    let newPapers = data.results || [];
+    if (oaOnly) newPapers = newPapers.filter(p => p.is_oa);
+    if (!newPapers.length) { toast('No more papers found.'); return; }
+
+    currentPage++;
+    rawResults     = [...rawResults, ...(data.results || [])];
+    currentResults = [...currentResults, ...newPapers];
+
+    // Show first 10 of new batch
+    const newStart = displayedCount;
+    const newEnd   = Math.min(newStart + DISPLAY_PER_PAGE, currentResults.length);
+    const container = document.getElementById('results');
+    currentResults.slice(newStart, newEnd).forEach((item, i) => {
+      const div = document.createElement('div');
+      div.innerHTML = buildCard(item, newStart + i);
+      const card = div.firstElementChild;
+      card.style.animationDelay = (i * 16) + 'ms';
+      container.appendChild(card);
+    });
+    displayedCount = newEnd;
+
+    document.getElementById('s_shown').textContent = displayedCount;
+    toast(`✅ ${newPapers.length} more papers loaded`);
+    updateLoadMoreBar();
+    loadUserInfo();
+  } catch(e) { toast('⚠️ Connection error'); }
+  finally { btn.textContent = 'Load more papers'; btn.disabled = false; }
+}
+
+// ── Render Results ─────────────────────────────
+function renderResults(data) {
+  const results = data.results || [];
+  document.getElementById('statsBar').classList.remove('hidden');
+  document.getElementById('s_total').textContent = (data.total||0).toLocaleString();
+  const srcEl = document.getElementById('s_sources');
+  if (srcEl && data.sources_used) srcEl.textContent = data.sources_used.length;
+
+  document.getElementById('toolbar').classList.remove('hidden');
+  paintSortNote();
+  document.getElementById('toolbarCount').innerHTML = countHtml(results.length, Math.min(DISPLAY_PER_PAGE, results.length), data.sources_used);
+
+  // Show only first 10
+  displayedCount = Math.min(DISPLAY_PER_PAGE, results.length);
+  document.getElementById('s_shown').textContent = displayedCount;
+
+  const container = document.getElementById('results');
+  container.innerHTML = results.slice(0, displayedCount).map((item,i) => buildCard(item, i)).join('');
+  container.querySelectorAll('.card').forEach((c,i) => {
+    c.style.animationDelay = (i * 16) + 'ms';
+  });
+
+  updateLoadMoreBar();
+}
+
+// ── Update load more bar buttons ───────────────
+function updateLoadMoreBar() {
+  const bar        = document.getElementById('loadMoreBar');
+  const showBtn    = document.getElementById('showMoreBtn');
+  const loadBtn    = document.getElementById('loadMoreBtn');
+  const hasMore    = displayedCount < currentResults.length;
+  const canLoadAPI = displayedCount >= currentResults.length;
+
+  bar.classList.remove('hidden');
+
+  if (hasMore) {
+    showBtn.style.display = '';
+    showBtn.textContent   = `Show next 10 (${currentResults.length - displayedCount} remaining)`;
+  } else {
+    showBtn.style.display = 'none';
+  }
+
+  if (canLoadAPI) {
+    loadBtn.style.display = '';
+  } else {
+    loadBtn.style.display = 'none';
+  }
+}
+
+// ── Show Next 10 (no points, no API call) ──────
+function showNextTen() {
+  const start = displayedCount;
+  const end   = Math.min(start + DISPLAY_PER_PAGE, currentResults.length);
+  const slice = currentResults.slice(start, end);
+
+  const container = document.getElementById('results');
+  slice.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.innerHTML = buildCard(item, start + i);
+    const card = div.firstElementChild;
+    card.style.animationDelay = (i * 16) + 'ms';
+    container.appendChild(card);
+  });
+
+  displayedCount = end;
+  document.getElementById('s_shown').textContent = displayedCount;
+  document.getElementById('toolbarCount').innerHTML = countHtml(currentResults.length, displayedCount, lastSources);
+  updateLoadMoreBar();
+}
+
+// ── Build Card HTML ────────────────────────────
+const DOC_IC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
+function smartBadgeHtml(item) {
+  if (!item.smart) return '';
+  return item.smart_only ? '<span class="sm-b" title="Found only by smart search, by meaning">✨ Smart pick</span>'
+                         : '<span class="sm-b" title="Moved up by smart search">✨ Smart boost</span>';
+}
+function matchBadgeHtml(item) {
+  const m = item.match; if (!m) return '';
+  return `<span class="mt-b mt-${esc(m.level)}" title="${esc(m.reason)}">${esc(m.label)}</span>`;
+}
+function matchReasonHtml(item) {
+  const m = item.match; if (!m || (item.missing && item.missing.length)) return '';   // a "Missing:" line already says it
+  return `<div class="pc-why">${esc(m.reason)}</div>`;
+}
+function sortNoteText() {
+  const s = document.getElementById('sortBy').value;
+  if (s === 'recent') return 'Sorted by Most recent, newest first.';
+  if (s === 'cited') return 'Sorted by Most cited, so well-known papers come first even when they match your words less closely.';
+  let t = 'Sorted by Best match: papers with your main words in the title come first, then abstract matches, with a small credit for citations.';
+  if (preferRecent) t += ' Newer papers get a boost.';
+  if (smartOn || lastSmartAuto) t += ' Smart search also moves papers with a similar meaning up' + (lastSmartAuto && !smartOn ? ' (turned on automatically because your search reads like a question).' : '.');
+  return t;
+}
+function whyFirstText(p) {
+  const s = document.getElementById('sortBy').value, m = p.match, c = p.citations || 0;
+  if (s === 'cited') return 'It has the most citations of these results (' + c.toLocaleString() + ').' + (m && m.level === 'weak' ? ' It is only a weak match for your words. Try Best match.' : '');
+  if (s === 'recent') return 'It is the newest of these results (' + (p.date || p.year || 'date unknown') + ').';
+  let t = m ? m.label + '. ' + m.reason : 'It scored highest for your words.';
+  if (c) t += ' It also gets a small credit for its ' + c.toLocaleString() + ' citations.';
+  return t;
+}
+function paintSortNote() {
+  const el = document.getElementById('sortNote'); if (!el) return;
+  el.textContent = sortNoteText();
+  el.classList.remove('hidden');
+}
+function oaBadgeHtml(item) {
+  return item.is_oa ? '<span class="oa-b">Open access</span>' : '<span class="pw-b">Not open access</span>';
+}
+function paperCard(item, i, adv) {
+  const n = i + 1, cites = item.citations || 0;
+  const au = item.authors || [];
+  const authors = au.slice(0, adv ? 2 : 3).join(', ') + (au.length > (adv ? 2 : 3) ? (adv ? ' et al.' : ' …') : '');
+  const ab = String(item.abstract || '').trim();
+  const snip = ab.length > 260 ? ab.slice(0, 260).replace(/\s+\S*$/, '') + '…' : ab;
+  const isBookmark = !!bookmarkMap[getPaperId(item)];
+  const meta = [authors, item.journal ? `<span class="journal">${esc(item.journal)}</span>` : '', item.year || '?', item.ref_label ? `<span class="reftype" title="${esc('Detected from the record' + (item.link_kind === 'pdf' ? ' · opens as a PDF' : item.link_kind === 'html' ? ' · opens as a web page' : ''))}">${esc(item.ref_label)}</span>` : ''].filter(Boolean).join(' · ');
+  const concepts = (item.concepts || []).slice(0, 4).map(c => `<span class="chip">${esc(c)}</span>`).join('');
+  return `<div class="card pc${adv ? ' adv-card' : ''}" id="card-${n}" data-open="false">
+    <div class="pc-ic" aria-hidden="true">${DOC_IC}</div>
+    <div class="pc-main">
+      <div class="pc-top">
+        <a class="pc-title" href="#" onclick="openPaperPage(${i},event);return false" rel="noopener">${hlt(stripTags(item.title || 'Untitled'))}</a>
+        <span class="pc-badges">${matchBadgeHtml(item)}${oaBadgeHtml(item)}${smartBadgeHtml(item)}${adv ? sourceBadge(item.data_source) : ''}</span>
+      </div>
+      <div class="pc-meta">${meta}</div>
+      ${snip ? `<div class="pc-snip">${hlt(snip)}</div>` : (item.abstract_hidden ? '<div class="pc-snip" style="font-style:italic">Abstract not shown here. Open the article to read it.</div>' : '')}
+      ${item.missing && item.missing.length ? `<div class="pc-missing">Missing: ${item.missing.map(w => `<s>${esc(w)}</s>`).join(' ')}</div>` : ''}
+      ${matchReasonHtml(item)}
+      ${item.via ? `<div class="pc-via">Also matched: ${esc(item.via)}</div>` : ''}
+      ${item.found_in && item.found_in.length > 1 ? `<div class="pc-via">Same paper found in ${item.found_in.map(esc).join(', ')} (merged into one)</div>` : ''}
+      ${i === 0 ? `<div class="pc-first"><b>Why it is first:</b> ${esc(whyFirstText(item))}</div>` : ''}
+      ${item.fulltext_hit ? `<div class="pc-via">🔎 Found inside the paper (full text)</div>` : ''}
+      ${cites ? `<div class="pc-cites">↗ ${cites.toLocaleString()} citations</div>` : ''}
+      <div class="pc-actions">
+        <button class="act primary" onclick="openPaperPage(${i},event)">↗ Open article</button>
+        <button class="act ${isBookmark ? 'gold' : ''}" id="bk-${n}" onclick="toggleBookmark(${i},${n},event)">${isBookmark ? '🔖 Saved' : '🔖 Save'}</button>
+        <button class="act" onclick="showCitationPicker(${i},${n},event)">❝ Cite</button>
+        ${item.oa_url ? `<a class="act" href="${esc(item.oa_url)}" target="_blank" rel="noopener noreferrer">Full text</a>` : ''}
+        ${item.doi ? `<a class="act" href="${esc(item.doi)}" target="_blank" rel="noopener noreferrer">DOI</a>` : ''}
+        ${adv ? `<button class="act" onclick="openAddToCollection(${i},event)" title="Add to a collection">📚 Collect</button>
+        <button class="act" onclick="shareFromCard(${i},event)">🔗 Share</button>
+        <button class="act ghost" onclick="toggleCard(${n})" aria-label="Show details">Details ▾</button>` : ''}
+      </div>
+      ${adv ? `<div class="card-body hidden">
+        ${ab ? `<div class="abstract-block">${hlt(ab)}</div>` : ''}
+        ${concepts ? `<div class="chips" style="margin-top:7px">${concepts}</div>` : ''}
+      </div>
+      <div class="card-foot hidden">
+        <span class="ref-warn">${item.apa_missing && item.apa_missing.length ? '⚠️ Missing: ' + item.apa_missing.join(', ') : '⚠️ Auto-generated reference'}</span>
+        <span class="apa-text" title="${esc(item.apa_reference || '')}">${esc(item.apa_reference || '')}</span>
+      </div>` : ''}
+    </div>
+  </div>`;
+}
+function buildSimpleCard(item, i) { return paperCard(item, i, false); }
+function countHtml(fetched, shown, sources) {
+  const nPart = (currentResults || []).filter(p => p.missing && p.missing.length).length;
+  const tail = nPart ? ` · ${nPart} partial match${nPart > 1 ? 'es' : ''}` : '';
+  return ( isSimple()
+    ? `About <strong>${(totalResults || fetched).toLocaleString()}</strong> results · showing ${shown}`
+    : (shown >= fetched ? `<strong>${fetched}</strong> fetched · showing ${shown}` : `<strong>${fetched}</strong> fetched · showing first ${shown} · ${(sources || ['OpenAlex']).join(', ')}`)) + tail;
+}
+function buildCard(item, i) { return paperCard(item, i, !isSimple()); }
+
+// ── Source Badge ───────────────────────────────
+function sourceBadge(ds) {
+  const s = (ds||'').toLowerCase();
+  if (s.includes('arxiv'))       return `<span class="src-b src-arxiv">arXiv</span>`;
+  if (s.includes('pubmed'))      return `<span class="src-b src-pubmed">PubMed</span>`;
+  if (s.includes('crossref'))    return `<span class="src-b src-semantic">Crossref</span>`;
+  if (s.includes('europe'))      return `<span class="src-b src-pubmed">Europe PMC</span>`;
+  if (s.includes('semantic'))    return `<span class="src-b src-semantic">S.Scholar</span>`;
+  return `<span class="src-b src-openalex">OpenAlex</span>`;
+}
+
+// ── Open Paper Page ────────────────────────────
+function paperLink(p){
+  p = p || {};
+  var d = String(p.doi || '').trim();
+  if (d) return /^https?:/i.test(d) ? d : 'https://doi.org/' + d.replace(/^doi:\s*/i, '');
+  if (p.oa_url) return p.oa_url;
+  var id = String(p.openalex_id || '');
+  if (/^https?:/i.test(id)) return id;
+  if (id.indexOf('pmid:') === 0) return 'https://pubmed.ncbi.nlm.nih.gov/' + id.slice(5) + '/';
+  return 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title || '');
+}
+function readPaper(p){ window.open(paperLink(p), '_blank', 'noopener,noreferrer'); }
+function openPaperPage(idx, e) {
+  if (e) e.stopPropagation();
+  const item = currentResults[idx];
+  if (item) readPaper(item);
+}
+
+// ── Card Toggle ────────────────────────────────
+function toggleCard(n) {   // Advanced cards only: show / hide the full abstract and reference
+  const card = document.getElementById('card-'+n);
+  if (!card) return;
+  const open = card.getAttribute('data-open') === 'true';
+  card.setAttribute('data-open', String(!open));
+  card.querySelectorAll('.card-body,.card-foot').forEach(el => el.classList.toggle('hidden', open));
+}
+function expandAll()  { document.querySelectorAll('.card').forEach(c => { c.setAttribute('data-open','true'); c.querySelectorAll('.card-body,.card-foot').forEach(el=>el.classList.remove('hidden')); }); }
+function collapseAll(){ document.querySelectorAll('.card').forEach(c => { c.setAttribute('data-open','false'); c.querySelectorAll('.card-body,.card-foot').forEach(el=>el.classList.add('hidden')); }); }
+
+// ── Bookmark ───────────────────────────────────
+async function toggleBookmark(idx, cardNum, e) {
+  if (e) e.stopPropagation();
+  const item    = currentResults[idx];
+  if (!item) return;
+  const paperId = getPaperId(item);
+  const btn     = document.getElementById('bk-'+cardNum);
+  try {
+    if (bookmarkMap[paperId]) {
+      const r = await fetch(`/api/bookmarks/${encodeURIComponent(bookmarkMap[paperId])}`, {method:'DELETE'});
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.success) { toast('⚠️ ' + (d.error || 'Could not remove bookmark')); return; }
+      delete bookmarkMap[paperId];
+      if (btn) { btn.textContent='🔖 Save'; btn.classList.remove('gold'); }
+      toast('Bookmark removed');
+    } else {
+      const resp = await fetch('/api/bookmarks', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(item)
+      });
+      const data    = await resp.json().catch(() => ({}));
+      const already = data.error === 'already_bookmarked';
+      if (!data.success && !already) {
+        if (data.detail) console.warn('Save failed:', data.detail);
+        toast('⚠️ ' + (data.error || 'Could not save — try logging in again'), data.detail ? '/saved' : '', 'Details');
+        return;
+      }
+      if (data.id) bookmarkMap[paperId] = data.id; else await loadBookmarkState();
+      if (btn) { btn.textContent='🔖 Saved'; btn.classList.add('gold'); }
+      toast(already ? '🔖 Already in your saved papers' : '🔖 Paper saved!', '/saved', 'View saved →');
+    }
+  } catch(err) { toast('⚠️ Connection problem. Try again.'); }
+}
+
+// ── Add to Collection ──────────────────────────
+async function openAddToCollection(idx, e) {
+  if (e) e.stopPropagation();
+  const item = currentResults[idx];
+  if (!item) return;
+  let cols = [];
+  try { const r = await fetch('/api/collections'); cols = await r.json(); } catch(err) {}
+  document.getElementById('modalContent').innerHTML = `
+    <h2>📚 Add to Collection</h2>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:12px">${esc(stripTags(item.title||''))}</p>
+    ${cols.length ? `<label style="font-size:.75rem;color:var(--muted);display:block;margin-bottom:4px">Choose collection:</label>
+      <select class="col-select" id="colPickSelect">${cols.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>
+      <button class="btn primary" style="width:100%;justify-content:center;margin-bottom:10px" onclick="addPaperToSelectedCol(${idx})">Add to this Collection</button>
+      <div style="text-align:center;font-size:.76rem;color:var(--muted);margin-bottom:10px">— or create new —</div>` : ''}
+    <input class="col-input" type="text" id="newColName" placeholder="New collection name…"/>
+    <button class="btn primary" style="width:100%;justify-content:center" onclick="createAndAddToCol(${idx})">Create & Add</button>`;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+async function postToCollection(colId, paper) {
+  const r = await fetch(`/api/collections/${encodeURIComponent(colId)}/papers`, {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(paper)});
+  const d = await r.json().catch(() => ({}));
+  return {ok: !!d.success, already: !!d.already, error: d.error};
+}
+async function addPaperToSelectedCol(idx) {
+  const colId = document.getElementById('colPickSelect')?.value;
+  if (!colId) return;
+  try {
+    const res = await postToCollection(colId, currentResults[idx]);
+    if (!res.ok) { toast('⚠️ ' + (res.error || 'Could not add to collection')); return; }
+    toast(res.already ? '📚 Already in that collection' : '📚 Added to collection!', '/collections#' + colId, 'View →');
+    closeModal();
+  } catch(err) { toast('⚠️ Connection problem. Try again.'); }
+}
+async function createAndAddToCol(idx) {
+  const name = document.getElementById('newColName')?.value.trim();
+  if (!name) { toast('⚠️ Enter a name'); return; }
+  try {
+    const colR = await fetch('/api/collections', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});
+    const col  = await colR.json().catch(() => ({}));
+    if (!col.id) { toast('⚠️ ' + (col.error || 'Could not create collection')); return; }
+    const res = await postToCollection(col.id, currentResults[idx]);
+    if (!res.ok) { toast('⚠️ Collection created, but the paper could not be added'); return; }
+    toast(`📚 "${name}" created and paper added!`, '/collections#' + col.id, 'View →');
+    closeModal();
+  } catch(err) { toast('⚠️ Connection problem. Try again.'); }
+}
+
+// ── History ────────────────────────────────────
+function openHistory() { window.location.href = '/history'; }
+
+// ── Saved Papers ───────────────────────────────
+function openSaved() { window.location.href = '/saved'; }
+
+// ── Collections (full page) ───────────────────
+function openCollections() { window.location.href = '/collections'; }
+
+// ── Upgrade nudge ──────────────────────────────
+
+
+// ── Modal ──────────────────────────────────────
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+function closeModalBg(e) { if (e.target.id==='modalOverlay') closeModal(); }
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+// ── Copy APA ───────────────────────────────────
+function copyAPA(idx, e) {
+  if (e) e.stopPropagation();
+  const ref = currentResults[idx]?.apa_reference||'';
+  navigator.clipboard.writeText(ref).then(() => {
+    citeCopiedCount++;
+    const el = document.getElementById('citeCounter');
+    el.textContent = `📋 ${citeCopiedCount} copied`;
+    el.classList.add('active');
+    toast('📋 APA reference copied');
+  });
+}
+function copyAPAText(text) {
+  navigator.clipboard.writeText(text.replace(/\\'/g,"'")).then(() => toast('📋 APA copied'));
+}
+async function copyAllAPA() {
+  const refs = await _allApaRefs();
+  navigator.clipboard.writeText(refs.join('\n\n')).then(() => {
+    citeCopiedCount += refs.length;
+    document.getElementById('citeCounter').textContent = `📋 ${citeCopiedCount} copied`;
+    document.getElementById('citeCounter').classList.add('active');
+    toast(`📋 ${refs.length} APA references copied`);
+  });
+}
+
+// ── Citation Picker ────────────────────────────────────
+let _modalCiteCache = {};
+function citeMode() { try { const v = localStorage.getItem('sturch_cite_authors'); return (v === 'all' || v === 'etal') ? v : 'auto'; } catch(e) { return 'auto'; } }
+let _curCiteStyle = 'apa';
+function paintCite(box, style) {
+  const d = _modalCiteCache || {};
+  const hk = style + '_html', useHtml = !!d[hk];
+  if (useHtml) box.innerHTML = d[hk]; else box.textContent = d[style] || 'Not available';
+  box.dataset.html = useHtml ? d[hk] : '';
+  const info = document.getElementById('citeInfo');
+  if (info) {
+    let h = '';
+    if (d.ref_label) h += '<b>' + esc(d.ref_label) + '</b>' + (d.link_kind === 'pdf' ? ' · opens as a PDF' : d.link_kind === 'html' ? ' · opens as a web page' : '') + ((d.ref_guides || {})[style] ? ' · follows the ' + d.ref_guides[style] : ' · ' + style.toUpperCase() + ' not checked against a guide yet for this type');
+    ((d.ref_notes_by || {})[style] || d.ref_notes || []).forEach(n => { h += '<div>• ' + esc(n) + '</div>'; });
+    info.innerHTML = h;
+  }
+}
+function citeModeChanged(idx) {
+  const v = document.getElementById('citeAuthors').value;
+  try { localStorage.setItem('sturch_cite_authors', v); } catch(e) {}
+  _modalCiteCache = {};
+  loadCiteStyle(_curCiteStyle, idx, document.getElementById('cb-' + _curCiteStyle));
+}
+async function _allApaRefs() {
+  let refs = [...new Set(currentResults.map(i => i.apa_reference || '').filter(Boolean))];
+  try {
+    const r = await fetch('/api/citations/bulk', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({authors_mode: citeMode(), papers: currentResults.map(i => ({authors: i.authors, year: i.year, title: i.title, journal: i.journal, volume: i.volume, issue: i.issue, pages: i.pages, doi: i.doi, oa_url: i.oa_url, type: i.type, publisher: i.publisher, editors: i.editors, edition: i.edition, data_source: i.data_source}))})});
+    const d = await r.json();
+    if (d && Array.isArray(d.citations)) { const x = [...new Set(d.citations.map(c => (c && c.apa) || '').filter(Boolean))]; if (x.length) refs = x; }
+  } catch(e) {}
+  return refs;
+}
+async function showCitationPicker(idx, cardNum, e) {
+  if (e) e.stopPropagation();
+  const item = currentResults[idx];
+  if (!item) return;
+  _modalCiteCache = {};
+  document.getElementById('modalContent').innerHTML = `
+    <h2>📋 Citation Styles</h2>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:12px">${esc(stripTags(item.title||''))}</p>
+    <div class="warn-box">⚠️ Auto-generated — always verify before academic submission.</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0" id="citeStyleBtns">
+      <button class="btn sm" id="cb-apa"     onclick="loadCiteStyle('apa',${idx},this)"     style="border-color:var(--accent);color:var(--accent)">APA</button>
+      <button class="btn sm" id="cb-mla"     onclick="loadCiteStyle('mla',${idx},this)"    >MLA</button>
+      <button class="btn sm" id="cb-chicago" onclick="loadCiteStyle('chicago',${idx},this)">Chicago</button>
+      <button class="btn sm" id="cb-harvard" onclick="loadCiteStyle('harvard',${idx},this)">Harvard</button>
+    </div>
+    <div id="citeInfo" style="font-size:.75rem;color:var(--muted);line-height:1.5;margin:0 0 8px"></div>
+    <div style="margin:0 0 10px;display:flex;gap:8px;align-items:center"><label for="citeAuthors" style="font-size:.78rem;font-weight:700">Authors</label><select id="citeAuthors" onchange="citeModeChanged(${idx})" style="flex:1;min-height:38px;border:1px solid var(--border);border-radius:8px;background:var(--surf);color:var(--text);font:inherit;font-size:.82rem;padding:0 8px"><option value="auto" ${citeMode()==='auto'?'selected':''}>Automatic (follows the style)</option><option value="all" ${citeMode()==='all'?'selected':''}>Show all authors</option><option value="etal" ${citeMode()==='etal'?'selected':''}>Shorten with et al.</option></select></div>
+    <div id="citeResult" style="background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:11px 13px;font-size:.8rem;font-style:normal;color:var(--muted);line-height:1.6;min-height:60px">${esc(item.apa_reference||'Not available')}</div>
+    <button class="btn sm" style="margin-top:10px;width:100%;justify-content:center" onclick="copyModalCite()">📋 Copy</button>`;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+  loadCiteStyle('apa', idx, document.getElementById('cb-apa'));
+}
+
+async function loadCiteStyle(style, idx, btn) {
+  const item = currentResults[idx];
+  if (!item) return;
+  document.querySelectorAll('#citeStyleBtns .btn').forEach(b => { b.style.borderColor=''; b.style.color=''; });
+  if (btn) { btn.style.borderColor='var(--accent)'; btn.style.color='var(--accent)'; }
+  const box = document.getElementById('citeResult');
+  _curCiteStyle = style;
+  if (_modalCiteCache[style]) { paintCite(box, style); return; }
+  box.textContent = 'Generating…';
+  try {
+    const resp = await fetch('/api/citations', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({}, item, {authors_mode: citeMode()}))});
+    const data = await resp.json();
+    _modalCiteCache = data;
+    paintCite(box, style);
+  } catch(e) { box.textContent = item.apa_reference||'Not available'; }
+}
+
+function copyModalCite() {
+  const box = document.getElementById('citeResult');
+  const text = (box && box.textContent) || '';
+  const html = (box && box.dataset && box.dataset.html) || '';
+  const plain = () => navigator.clipboard.writeText(text).then(() => toast('📋 Citation copied'));
+  if (html && window.ClipboardItem && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type: 'text/html'}), 'text/plain': new Blob([text], {type: 'text/plain'})})])
+      .then(() => toast('📋 Citation copied (italics kept in Word)')).catch(plain);
+  } else { plain(); }
+}
+
+// ── Share from card ────────────────────────────────────
+async function shareFromCard(idx, e) {
+  if (e) e.stopPropagation();
+  const item = currentResults[idx];
+  if (!item) return;
+  try {
+    const resp = await fetch('/api/share', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)});
+    const data = await resp.json();
+    if (data.url) {
+      if (navigator.share) {
+        await navigator.share({title:item.title||'Research Paper',text:item.apa_reference||'',url:data.url});
+      } else {
+        await navigator.clipboard.writeText(data.url);
+        toast(`🔗 Link copied (${data.source})`);
+      }
+    } else { toast('⚠️ No shareable link for this paper'); }
+  } catch(e) { toast('⚠️ Could not generate share link'); }
+}
+
+// ── Export ─────────────────────────────────────
+function showExportMenu() {
+  if (!currentResults.length) { toast('⚠️ Search first to export results'); return; }
+  const fmt = prompt('Export format:\n1. json\n2. csv\n3. bibtex\n4. txt\n\nType format name:');
+  if (fmt) doExport(fmt.toLowerCase().trim());
+}
+function doExport(fmt) {
+  if (!currentResults.length) return;
+  const data = currentResults;
+  let content='',filename='',mime='text/plain';
+  if (fmt==='json') {
+    content=JSON.stringify({meta:{query:currentQuery,generated:new Date().toISOString(),sources:'OpenAlex,arXiv,Crossref',warning:'References auto-generated — verify before use'},results:data},null,2);
+    filename='sturch_export.json';mime='application/json';
+  } else if (fmt==='csv') {
+    const fields=['title','authors','year','journal','citations','is_oa','data_source','apa_reference','doi','oa_url'];
+    const rows=[fields,...data.map(i=>fields.map(k=>{const v=Array.isArray(i[k])?i[k].join('; '):String(i[k]??'');return`"${v.replace(/"/g,'""')}"`;}))]
+    content='# Sturch Export | References auto-generated\n'+rows.map(r=>r.join(',')).join('\n');
+    filename='sturch_export.csv';
+  } else if (fmt==='bibtex') {
+    content='% Sturch Export\n% WARNING: Auto-generated — verify before academic use\n\n';
+    content+=data.map(i=>{const pid=(i.openalex_id||'').split('/').pop()||'ref';return`@article{${pid},\n  author={${(i.authors||[]).join(' and ')}},\n  year={${i.year||''}},\n  title={${i.title||''}},\n  journal={${i.journal||''}},\n  doi={${i.doi||''}}\n}`;}).join('\n\n');
+    filename='sturch_export.bib';
+  } else if (fmt==='txt') {
+    content=data.map((i,n)=>`[${n+1}] ${i.title}\n${(i.authors||[]).join(', ')}\n${i.year} · ${i.journal}\nCitations: ${i.citations}\nAPA: ${i.apa_reference}\n`).join('\n---\n\n');
+    filename='sturch_export.txt';
+  }
+  if (!content) { toast('Unknown format'); return; }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:mime}));
+  a.download=filename; a.click();
+  toast(`📥 Exported as ${fmt.toUpperCase()}`);
+}
+
+// ── Paywall ────────────────────────────────────
+
+// ── Loading / Error states ─────────────────────
+function showLoading() {
+  const dym = document.getElementById('dym'); if (dym) dym.innerHTML = '';
+  document.getElementById('results').innerHTML=`<div class="state"><div class="spinner"></div><h3>Searching…</h3><p style="margin-top:5px;font-size:.8rem">${isSimple() ? 'Looking through millions of papers' : 'OpenAlex · arXiv · Crossref'}</p></div>`;
+  ['statsBar','toolbar','loadMoreBar','sortNote'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+}
+function showError(msg) {
+  document.getElementById('results').innerHTML=`<div class="state"><div class="big">⚠️</div><h3>Something went wrong</h3><p style="font-family:var(--mono);font-size:.78rem;margin-top:5px">${esc(msg)}</p></div>`;
+}
+
+// ── Helpers ────────────────────────────────────
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ── History list under the filters ── */
+var _histRows = [], _histShown = [];
+function histAgo(iso) {
+  if (!iso) return ''; let t = Date.parse(iso); if (isNaN(t)) { t = Date.parse(iso + 'Z'); if (isNaN(t)) return ''; }
+  const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return 'now'; const m = s / 60; if (m < 60) return Math.floor(m) + 'm';
+  const h = m / 60; if (h < 24) return Math.floor(h) + 'h'; const d = h / 24; if (d < 30) return Math.floor(d) + 'd';
+  const mo = d / 30; return mo < 12 ? Math.floor(mo) + 'mo' : Math.floor(d / 365) + 'y';
+}
+function histHref(r) {
+  const f = (r && r.filters) || {}; let u = '/search?tag=' + encodeURIComponent((r && r.query) || '');
+  if (f.year_from) u += '&yf=' + encodeURIComponent(f.year_from);
+  if (f.year_to) u += '&yt=' + encodeURIComponent(f.year_to);
+  if (f.oa) u += '&oa=1';
+  if (f.ph) u += '&ph=1';
+  if (['review', 'journal'].includes(f.kind)) u += '&kind=' + f.kind;
+  if (['match', 'cited', 'recent'].includes(f.sort)) u += '&sort=' + f.sort;
+  if (['both', 'title', 'abstract', 'fulltext'].includes(f.field)) u += '&field=' + f.field;
+  if (Array.isArray(f.sources) && f.sources.length) u += '&src=' + encodeURIComponent(f.sources.join(','));
+  return u;
+}
+function histRender() {
+  const box = document.getElementById('histList'); if (!box) return;
+  const seen = {}, out = [];
+  _histRows.forEach(r => {
+    const q = String(r.query || '').trim(); if (!q) return; const k = q.toLowerCase();
+    if (seen[k]) { seen[k].ids.push(r.id); return; }
+    seen[k] = {q: q, r: r, ids: [r.id]}; out.push(seen[k]);
+  });
+  _histShown = out.slice(0, 12);
+  document.getElementById('histClear').hidden = !_histShown.length;
+  box.innerHTML = _histShown.length ? _histShown.map((o, i) =>
+    '<div class="hist-row"><a class="hist-q" href="' + esc(histHref(o.r)) + '" title="' + esc(o.q) + '">' + esc(o.q) + '</a>' +
+    '<span class="hist-t">' + esc(histAgo(o.r.searched_at)) + '</span>' +
+    '<button type="button" class="hist-x" data-i="' + i + '" aria-label="Remove from history">✕</button></div>').join('')
+    : '<p class="hist-empty">Your searches will show up here.</p>';
+}
+function loadHistory() {
+  fetch('/api/history').then(r => r.ok ? r.json() : Promise.reject()).then(rows => { _histRows = Array.isArray(rows) ? rows : []; histRender(); })
+    .catch(() => { const b = document.getElementById('histList'); if (b && !_histRows.length) b.innerHTML = '<p class="hist-empty">Could not load your history.</p>'; });
+}
+function histToggle() {
+  const h = document.getElementById('histBox'), o = h.classList.toggle('open');
+  document.getElementById('histHead').setAttribute('aria-expanded', String(o));
+}
+function histClearAll() {
+  if (!confirm('Clear your whole search history?')) return;
+  fetch('/api/history', {method: 'DELETE'}).then(r => { if (r.ok) { _histRows = []; histRender(); } }).catch(() => {});
+}
+document.getElementById('histList').addEventListener('click', e => {
+  const b = e.target.closest('.hist-x'); if (!b) return;
+  const o = _histShown[parseInt(b.dataset.i, 10)]; if (!o) return;
+  const ids = o.ids.filter(x => x != null).map(String); if (!ids.length) return;
+  fetch('/api/history/delete', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ids: ids})})
+    .then(r => { if (r.ok) { _histRows = _histRows.filter(x => !ids.includes(String(x.id))); histRender(); } }).catch(() => {});
+});
+if (window.innerWidth >= 900) { document.getElementById('histBox').classList.add('open'); document.getElementById('histHead').setAttribute('aria-expanded', 'true'); }
+if (typeof doSearch === 'function') {
+  const _histDs = doSearch;
+  doSearch = async function (p) { const r = await _histDs.apply(this, arguments); if (!p || p === 1) setTimeout(loadHistory, 400); return r; };
+}
+loadHistory();
+function stripTags(s){return String(s||'').replace(/<[^>]*>/g,'');}
+let toastTimer;
+function toast(msg, href, label){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  if (href) {
+    const a=document.createElement('a');
+    a.href=href; a.textContent=label||'Open';
+    a.style.cssText='color:var(--accent);font-weight:600;margin-left:8px;white-space:nowrap';
+    t.appendChild(a);
+  }
+  t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),href?5000:2600);
+}
+</script>
+<script>
+/* Guest notice: a slim banner under the header, and a small "Guest" chip once it is closed.
+   Only shows for guest accounts (from /api/me). Safe to load on any page. */
+(function(){
+  var KEY='sturch_guest_note';
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}
+  fetch('/api/me').then(function(r){return r.ok?r.json():null}).then(function(u){
+    if(!u||!u.is_guest)return;
+    var days=u.guest_days||30,hd=document.querySelector('header.top')||document.querySelector('header');
+    if(!hd)return;
+    var st=document.createElement('style');
+    st.textContent='.gn{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:14px;border:1px solid var(--orange,#e0852f);background:var(--orange-bg,rgba(240,145,75,.16));color:var(--text);font-size:.86rem;line-height:1.4}'
+      +'.gn span.t{flex:1;min-width:0}.gn a.gb{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--accent,#2f5bea);color:#fff!important;font-weight:700;font-size:.82rem;text-decoration:none}'
+      +'.gn button{flex:none;width:40px;height:40px;border:0;background:none;color:var(--muted,#7a86a8);font-size:1.05rem;cursor:pointer}'
+      +'.gchip{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--orange,#e0852f);background:var(--orange-bg,rgba(240,145,75,.16));color:var(--text);font:700 .78rem system-ui,sans-serif;cursor:pointer}'
+      +'@media(max-width:520px){.gn{flex-wrap:wrap}.gn span.t{flex:1 1 100%}}';
+    document.head.appendChild(st);
+    var msg="You're using a guest account. Your saved papers stay on this browser for "+days+" days.";
+    var bar=null,chip=null;
+    function showBar(){
+      if(bar)return;set(null);if(chip){chip.remove();chip=null}
+      bar=document.createElement('div');bar.className='gn';bar.setAttribute('role','note');
+      bar.innerHTML='<span aria-hidden="true">ⓘ</span><span class="t"></span><a class="gb" href="/signup">Create account</a><button type="button" aria-label="Close">✕</button>';
+      bar.querySelector('.t').textContent=msg;
+      bar.querySelector('button').onclick=function(){bar.remove();bar=null;set('closed');showChip()};
+      hd.insertAdjacentElement('afterend',bar);
+    }
+    function showChip(){
+      if(chip)return;var me=hd.querySelector('.me');if(!me)return;
+      chip=document.createElement('button');chip.type='button';chip.className='gchip';chip.textContent='Guest';chip.setAttribute('aria-label','Guest account info');
+      chip.onclick=showBar;me.parentNode.insertBefore(chip,me);
+      /* no room in the header (small phones): drop the chip and use a menu item instead */
+      if(hd.scrollWidth>hd.clientWidth+1||(me.offsetTop-hd.offsetTop)>20){chip.remove();chip=null;var m=hd.querySelector('.menu');if(m&&!m.querySelector('.gmi')){var a=document.createElement('a');a.className='gmi';a.href='#';a.setAttribute('role','menuitem');a.textContent='\u24d8 Guest account';a.onclick=function(e){e.preventDefault();showBar();window.scrollTo(0,0)};var w=m.querySelector('.menu-who');w?w.after(a):m.prepend(a);}}
+    }
+    if(get()==='closed')showChip();else showBar();
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

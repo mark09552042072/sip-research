@@ -4,7 +4,7 @@
                        a subtitle, or as a preprint and a journal version. The best details of every copy are combined.
   * match_label      : Strong / Partial / Weak match with a short reason, worked out from the search words (rules only).
   * kind filters     : "reviews only" and "published journal articles only (no preprints)".
-  * is_ph            : "Philippines-related" (Philippine author institutions, or the Philippines in the title/abstract).
+  * is_country       : papers from a country you pick (author institutions there, or the country named in the title/abstract).
   * annotate         : adds the labels to a list of results.
 Lives next to engine.py. Everything fails safe: if something goes wrong, search works as before."""
 import re
@@ -197,14 +197,44 @@ def is_journal(p):
     return (p.get("journal") or "").strip().lower() not in _PLACEHOLDER or t in ("article", "journal-article", "review")
 
 
-_PH_WORDS = re.compile(r"\b(philippines?|philippine|filipino|filipina|pilipino|manila|cebu|davao|luzon|visayas|mindanao|ilocos|bicol|batangas|"
-                       r"pangasinan|iloilo|baguio|laguna|palawan|tubbataha|quezon|negros|leyte|samar|zamboanga|bohol|cagayan|pampanga)\b", re.I)
+# (code, name, other names, may the name be searched in the text?). Names that are also common words or
+# people's names (Georgia, Jordan, Turkey, Chad, Niger...) are matched by author affiliation only.
+COUNTRIES = [
+("AR","Argentina",(),1),("AU","Australia",(),1),("AT","Austria",(),1),("BD","Bangladesh",(),1),("BE","Belgium",(),1),
+("BR","Brazil",("brasil",),1),("BN","Brunei",(),1),("KH","Cambodia",(),1),("CM","Cameroon",(),1),("CA","Canada",(),1),
+("CL","Chile",(),1),("CN","China",(),1),("CO","Colombia",(),1),("CR","Costa Rica",(),1),("HR","Croatia",(),1),
+("CU","Cuba",(),1),("CZ","Czech Republic",("czechia",),1),("DK","Denmark",(),1),("EC","Ecuador",(),1),("EG","Egypt",(),1),
+("ET","Ethiopia",(),1),("FI","Finland",(),1),("FR","France",(),1),("DE","Germany",(),1),("GH","Ghana",(),1),
+("GR","Greece",(),1),("GT","Guatemala",(),1),("HK","Hong Kong",(),1),("HU","Hungary",(),1),("IS","Iceland",(),1),
+("IN","India",(),1),("ID","Indonesia",(),1),("IR","Iran",(),1),("IQ","Iraq",(),1),("IE","Ireland",(),1),
+("IL","Israel",(),1),("IT","Italy",(),1),("JM","Jamaica",(),1),("JP","Japan",(),1),("JO","Jordan",(),0),
+("KZ","Kazakhstan",(),1),("KE","Kenya",(),1),("KW","Kuwait",(),1),("LA","Laos",(),1),("LB","Lebanon",(),1),
+("MY","Malaysia",(),1),("MX","Mexico",(),1),("MM","Myanmar",("burma",),1),("MA","Morocco",(),1),("NP","Nepal",(),1),
+("NL","Netherlands",("holland",),1),("NZ","New Zealand",(),1),("NG","Nigeria",(),1),("NO","Norway",(),1),
+("PK","Pakistan",(),1),("PS","Palestine",(),1),("PA","Panama",(),1),("PE","Peru",(),1),("PH","Philippines",("philippine",),1),
+("PL","Poland",(),1),("PT","Portugal",(),1),("QA","Qatar",(),1),("RO","Romania",(),1),("RU","Russia",(),1),
+("SA","Saudi Arabia",(),1),("SN","Senegal",(),1),("RS","Serbia",(),1),("SG","Singapore",(),1),("SK","Slovakia",(),1),
+("SI","Slovenia",(),1),("ZA","South Africa",(),1),("KR","South Korea",("korea",),1),("ES","Spain",(),1),
+("LK","Sri Lanka",(),1),("SE","Sweden",(),1),("CH","Switzerland",(),1),("TW","Taiwan",(),1),("TZ","Tanzania",(),1),
+("TH","Thailand",(),1),("TR","Turkey",("t\u00fcrkiye",),0),("UG","Uganda",(),1),("UA","Ukraine",(),1),
+("AE","United Arab Emirates",("uae",),1),("GB","United Kingdom",("uk","great britain","britain"),1),
+("US","United States",("usa","u.s.","united states of america"),1),("UY","Uruguay",(),1),("UZ","Uzbekistan",(),1),
+("VE","Venezuela",(),1),("VN","Vietnam",("viet nam",),1),("ZM","Zambia",(),1),("ZW","Zimbabwe",(),1),
+]
+COUNTRY_NAME = {c: n for c, n, _, _ in COUNTRIES}
+_COUNTRY_RX = {}
+for _c, _n, _alt, _ok in COUNTRIES:
+    if _ok:
+        _COUNTRY_RX[_c] = re.compile(r"(?<![A-Za-z])(?:" + "|".join(re.escape(x) for x in (_n,) + tuple(_alt)) + r")(?![A-Za-z])", re.I)
 
 
-def is_ph(p):
-    if "PH" in (p.get("countries") or []):
+def is_country(p, code):
+    """From this country: an author is at an institution there (OpenAlex), or the country is named in the title or abstract."""
+    code = (code or "").upper()
+    if code in (p.get("countries") or []):
         return True
-    return bool(_PH_WORDS.search((p.get("title") or "") + " " + (p.get("abstract") or "")))
+    rx = _COUNTRY_RX.get(code)
+    return bool(rx and rx.search((p.get("title") or "") + " " + (p.get("abstract") or "")))
 
 
 def type_ok(p, f):
@@ -213,7 +243,7 @@ def type_ok(p, f):
         return False
     if kind == "journal" and not is_journal(p):
         return False
-    if (f or {}).get("ph") and not is_ph(p):
+    if (f or {}).get("country") and not is_country(p, f["country"]):
         return False
     return True
 
