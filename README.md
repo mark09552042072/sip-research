@@ -46,15 +46,68 @@ Start command on Render: *(copy it from your Render service's Settings → Start
 
 ### Environment variables
 
-Never commit real keys. Set them only in Render's **Environment** page (or in your own shell for local testing).
+Never commit real keys. Set them only in Render's **Environment** page, or in a local `.env` file (already listed in `.gitignore`).
 
 | Name | What it is |
 |---|---|
-| Supabase URL and key | Your Supabase project's URL and public key (see the names used in the code). Never use a `service_role` / secret key in front-end code. |
+| `FLASK_SECRET_KEY` | Long random value that signs login sessions. Required in production. |
+| `SITE_URL`, `APP_URL` | The public address of the site (used in links and emails). |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Your Supabase project's address and server-side key. Used only on the server, never in browser code. |
+| `RESEND_API_KEY`, `GMAIL_USER` | Email sending (password reset and similar). |
+| `OPENALEX_API_KEY`, `CROSSREF_EMAIL` | Optional: identify the app politely to OpenAlex and Crossref for better rate limits. |
 | `SEARCH_API_URL`, `SEARCH_API_KEY` | Optional: address and key of the separate private search service. When missing, search runs inside the main app. |
-| `SMART_ON` | Optional: turns on meaning-based search and re-ranking. |
+| `SMART_SEARCH`, `SMART_DAILY_LIMIT` | Optional: turn meaning-based re-ranking on or off, and cap its daily use. |
+| `TOOLS_SMART`, `TOOLS_SMART_DAILY_LIMIT` | Optional: the same switch and cap for the smart study tools. |
+| `AI_BASE_URL`, `AI_API_KEY`, `AI_EMBED_MODEL` | Optional: the embedding service used only to **re-rank real papers**. The AI never writes content. Also `AI_DAILY_LIMIT`, `AI_POOL`, `AI_USE_ABSTRACTS`, `AI_AUTH_HEADER`, `AI_QUERY_PARAMS` for tuning. |
 
-*(Fill in the exact Supabase variable names from your code before publishing.)*
+## What each file does
+
+Descriptions come from file and function names; correct any that are off.
+
+### Core
+| File | Purpose |
+|---|---|
+| `app.py` | Starts the Flask app, sets the session key and registers all routes. |
+| `core.py` | Shared settings, environment variables and the Supabase connection. |
+| `engine.py` | Queries OpenAlex, arXiv and Crossref and merges the results. |
+| `api.py` | JSON endpoints used by the pages. |
+| `search_api.py` | Client for the optional separate search service. |
+| `searchplus.py`, `searchhelp.py` | Query cleanup, word lists and ranking helpers. |
+| `smartrank.py` | Optional AI re-ranking of real results by meaning. |
+| `toolsmart.py` | Optional smart helpers for the study tools. |
+| `database.sql` | Table and policy setup for Supabase. |
+| `requirements.txt`, `.python-version` | Python packages and version for Render. |
+
+### Routes (`routes/`)
+| File | Purpose |
+|---|---|
+| `__init__.py` | Registers the route modules. |
+| `search.py` | Receives a search and returns labeled results. |
+| `auth.py` | Sign up, log in, password reset. |
+| `library.py` | Saved papers and collections. |
+| `pages.py` | Static pages (home, guide, policy, donate, news). |
+| `tools.py`, `tools_common.py` | Study-tools hub and shared helpers. |
+| `answer_tool.py` | Answer tool. |
+| `cite_file_tool.py` | Cite My File. |
+| `poster_tool.py` | Poster Maker. |
+| `topic_tool.py` | Topic Finder. |
+| `tracer_tool.py` | Source Tracer. |
+
+### Study-tool helpers (root)
+| File | Purpose |
+|---|---|
+| `citeauthors.py`, `citefile.py`, `refstyle.py` | Citation and reference formatting. |
+| `docsum.py` | Document summary helper. |
+| `papercount.py` | Counts papers for the site statistics. |
+| `topicfinder.py` | Logic behind Topic Finder. |
+| `tools.py` | Study-tool helpers. |
+| `addnews.py`, `news.json` | News items shown on the News page. |
+
+### Pages (`templates/`)
+`landing.html`, `home.html`, `index.html` (search), `login.html`, `signup.html`, `forgot.html`, `saved.html`, `collections.html`, `history.html`, `citations.html`, `cite_file.html`, `answer.html`, `poster_maker.html`, `source_tracer.html`, `topic_finder.html`, `guide.html`, `policy.html`, `news.html`, `donate.html`, `shop.html`, `404.html`, `500.html`.
+
+### Static files (`static/`)
+Logos and favicons, banners (`banner.*`, `landing-banner-*.webp`), `og-image.png` for link previews, `mobile.css`, `guest.js` (guest mode), and `evidence/` (screenshots of the sources).
 
 ## Privacy and responsible use
 
