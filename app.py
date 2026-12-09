@@ -46,7 +46,7 @@ def sitemap_xml():
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
     return Response(xml, mimetype="application/xml", headers={"Cache-Control": "public, max-age=3600"})
 
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "sturch-secret-key")
+app.secret_key = (os.getenv("FLASK_SECRET_KEY") or os.urandom(32).hex())
 CORS(app)
 
 # ─── Register Blueprints ─────────────────────────────────────────────
