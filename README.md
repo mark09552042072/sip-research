@@ -16,7 +16,7 @@ Search real research papers from open scholarly sources, see why each result mat
 - **Better filters:** published journal articles only (no preprints), review articles, and a **country** filter (author institution or the country named in the paper).
 - **Clear sorting:** the page explains how results are ordered and why the first result is first.
 - **Faster, friendlier:** results are cached briefly, slow sources do not block the page, and errors say what went wrong in plain words (for example, which source did not answer).
-- **Student tools:** citation helpers and other study tools in the same site. *(Check this list against what is live: for example Cite My File, Poster Maker.)*
+- **Student tools:** Ask a Question, Quote Finder, Topic Ideas, Cite My File, and Poster & Slides, all in the same site. Two more tool slots are marked "Coming soon".
 
 ### What the AI does and does not do
 
@@ -87,11 +87,11 @@ Descriptions come from file and function names; correct any that are off.
 | `library.py` | Saved papers and collections. |
 | `pages.py` | Static pages (home, guide, policy, donate, news). |
 | `tools.py`, `tools_common.py` | Study-tools hub and shared helpers. |
-| `answer_tool.py` | Answer tool. |
-| `cite_file_tool.py` | Cite My File. |
-| `poster_tool.py` | Poster Maker. |
-| `topic_tool.py` | Topic Finder. |
-| `tracer_tool.py` | Source Tracer. |
+| `answer_tool.py` | **Ask a Question**: answers quoted from real papers. |
+| `cite_file_tool.py` | **Cite My File**: upload a PDF or Word file, get its citations. |
+| `poster_tool.py` | **Poster & Slides** maker. |
+| `topic_tool.py` | **Topic Ideas**: narrows down a research topic. |
+| `tracer_tool.py` | **Quote Finder**: finds where a claim really came from. |
 
 ### Study-tool helpers (root)
 | File | Purpose |
@@ -99,12 +99,12 @@ Descriptions come from file and function names; correct any that are off.
 | `citeauthors.py`, `citefile.py`, `refstyle.py` | Citation and reference formatting. |
 | `docsum.py` | Document summary helper. |
 | `papercount.py` | Counts papers for the site statistics. |
-| `topicfinder.py` | Logic behind Topic Finder. |
+| `topicfinder.py` | Logic behind Topic Ideas. |
 | `tools.py` | Study-tool helpers. |
 | `addnews.py`, `news.json` | News items shown on the News page. |
 
 ### Pages (`templates/`)
-`landing.html`, `home.html`, `index.html` (search), `login.html`, `signup.html`, `forgot.html`, `saved.html`, `collections.html`, `history.html`, `citations.html`, `cite_file.html`, `answer.html`, `poster_maker.html`, `source_tracer.html`, `topic_finder.html`, `guide.html`, `policy.html`, `news.html`, `donate.html`, `shop.html`, `404.html`, `500.html`.
+`landing.html`, `home.html`, `index.html` (search), `login.html`, `signup.html`, `forgot.html`, `saved.html`, `collections.html`, `history.html`, `citations.html`, `cite_file.html`, `answer.html`, `poster_maker.html` (Poster & Slides), `source_tracer.html` (Quote Finder), `topic_finder.html` (Topic Ideas), `guide.html`, `policy.html`, `news.html`, `donate.html`, `shop.html`, `404.html`, `500.html`.
 
 ### Static files (`static/`)
 Logos and favicons, banners (`banner.*`, `landing-banner-*.webp`), `og-image.png` for link previews, `mobile.css`, `guest.js` (guest mode), and `evidence/` (screenshots of the sources).
