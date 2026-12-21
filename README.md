@@ -109,6 +109,14 @@ Descriptions come from file and function names; correct any that are off.
 ### Static files (`static/`)
 Logos and favicons, banners (`banner.*`, `landing-banner-*.webp`), `og-image.png` for link previews, `mobile.css`, `guest.js` (guest mode), and `evidence/` (screenshots of the sources).
 
+## Declaration of AI use
+
+**In the product.** Sturch does not use AI to write anything. Papers, titles, abstracts, links and citations come only from OpenAlex, arXiv and Crossref. Where AI-style methods are used (embeddings for meaning-based re-ranking, set up in the optional `AI_*` and `SMART_*` settings), they only reorder or judge papers that already exist. The study tools quote or format real sources and do not invent text.
+
+**In building it.** AI assistants (including Claude by Anthropic) were used as coding and writing helpers during development: for example, drafting and fixing code, checking errors, and drafting this README and other documentation. The author decided what to build, ran and tested the site, reviewed the changes, and is responsible for the project. AI output was not treated as a source of facts. *(Edit this paragraph so it matches what you actually used AI for, and name any other tools.)*
+
+**For users.** Do not cite Sturch or any AI tool as your source. Open the paper itself and cite the original. If your school has rules about AI, follow them.
+
 ## Privacy and responsible use
 
 - Search terms may be logged to improve the site. Do not put personal information into a search.
@@ -126,6 +134,7 @@ Logos and favicons, banners (`banner.*`, `landing-banner-*.webp`), `og-image.png
 ## Credits
 
 - Data from OpenAlex, arXiv and Crossref. Thank you to these open services. arXiv, OpenAlex and Crossref are not affiliated with this project.
+- AI assistance in development is described in *Declaration of AI use* above.
 - Code license: *add the license you choose here, or leave all rights reserved.*
 
 ## Author
