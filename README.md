@@ -5,8 +5,7 @@ Search real research papers from open scholarly sources, see why each result mat
 
 > A school project (SIP). Sturch only searches and ranks real, published papers. It does not write papers or answers for you.
 
-**Live site:** https://YOUR-STURCH-URL.onrender.com  *(replace with your Render link)*
-
+**Live site:** https://sturch.onrender.com/
 ## What it does
 
 - **Searches real papers** from three open sources: [OpenAlex](https://openalex.org), [arXiv](https://arxiv.org) and [Crossref](https://www.crossref.org).
@@ -42,7 +41,7 @@ pip install -r requirements.txt
 # set the environment variables listed below, then start the app
 ```
 
-Start command on Render: *(copy it from your Render service's Settings → Start Command)*
+Start command on Render: *gunicorn app:app --timeout 120*
 
 ### Environment variables
 
@@ -53,13 +52,6 @@ Never commit real keys. Set them only in Render's **Environment** page, or in a 
 | `FLASK_SECRET_KEY` | Long random value that signs login sessions. Required in production. |
 | `SITE_URL`, `APP_URL` | The public address of the site (used in links and emails). |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Your Supabase project's address and server-side key. Used only on the server, never in browser code. |
-| `RESEND_API_KEY`, `GMAIL_USER` | Email sending (password reset and similar). |
-| `OPENALEX_API_KEY`, `CROSSREF_EMAIL` | Optional: identify the app politely to OpenAlex and Crossref for better rate limits. |
-| `SEARCH_API_URL`, `SEARCH_API_KEY` | Optional: address and key of the separate private search service. When missing, search runs inside the main app. |
-| `SMART_SEARCH`, `SMART_DAILY_LIMIT` | Optional: turn meaning-based re-ranking on or off, and cap its daily use. |
-| `TOOLS_SMART`, `TOOLS_SMART_DAILY_LIMIT` | Optional: the same switch and cap for the smart study tools. |
-| `AI_BASE_URL`, `AI_API_KEY`, `AI_EMBED_MODEL` | Optional: the embedding service used only to **re-rank real papers**. The AI never writes content. Also `AI_DAILY_LIMIT`, `AI_POOL`, `AI_USE_ABSTRACTS`, `AI_AUTH_HEADER`, `AI_QUERY_PARAMS` for tuning. |
-
 ## What each file does
 
 Descriptions come from file and function names; correct any that are off.
@@ -139,4 +131,4 @@ Logos and favicons, banners (`banner.*`, `landing-banner-*.webp`), `og-image.png
 
 ## Author
 
-*Your name, school, and school year.*
+*RJ Mark Pacunla from Luis Aguado National High School, a solo developer
